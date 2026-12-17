@@ -29,6 +29,7 @@ import io.legado.app.constant.BookType
 import io.legado.app.constant.EventBus
 import io.legado.app.constant.Theme
 import io.legado.app.data.appDb
+import androidx.core.view.isVisible
 import io.legado.app.databinding.DialogMetaExtractBinding
 import java.io.File
 import io.legado.app.data.entities.BaseSource
