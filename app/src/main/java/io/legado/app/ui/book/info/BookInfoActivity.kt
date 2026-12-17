@@ -29,6 +29,7 @@ import io.legado.app.constant.BookType
 import io.legado.app.constant.EventBus
 import io.legado.app.constant.Theme
 import io.legado.app.data.appDb
+import io.legado.app.databinding.DialogMetaExtractBinding
 import java.io.File
 import io.legado.app.data.entities.BaseSource
 import io.legado.app.data.entities.Book
@@ -44,6 +45,7 @@ import io.legado.app.help.TextViewTagHandler
 import io.legado.app.help.WebCacheManager
 import io.legado.app.help.book.addType
 import io.legado.app.model.localBook.LocalBook
+import io.legado.app.model.localBook.BookMetaScan
 import io.legado.app.help.book.getRemoteUrl
 import io.legado.app.help.book.isAudio
 import io.legado.app.help.book.isImage
@@ -285,6 +287,9 @@ class BookInfoActivity :
             viewModel.bookData.value?.let { infoBook ->
                 infoBook.bookUrl.endsWith(".pdf", true) || infoBook.originName.endsWith(".pdf", true)
             } == true
+        // F9: 仅本地书显示"提取元数据"
+        menu.findItem(R.id.menu_meta_extract)?.isVisible =
+            viewModel.bookData.value?.isLocal ?: false
         menu.findItem(R.id.menu_delete_alert)?.isChecked =
             LocalConfig.bookInfoDeleteAlert
         return super.onMenuOpened(featureId, menu)
@@ -342,9 +347,59 @@ class BookInfoActivity :
         }
     }
 
+    /**
+     * F9: 从本地文件提取元数据（EPUB 内嵌 metadata / TXT 文件头），勾选后应用到书籍
+     * 导入流程不自动处理，文件名始终显示在详情页"来源"栏
+     */
+    private fun extractMetadata() {
+        val b = book ?: return
+        lifecycleScope.launch {
+            val waitDialog = WaitDialog(this@BookInfoActivity).apply {
+                show()
+                setText("正在提取元数据…")
+            }
+            try {
+                val result = withContext(IO) {
+                    BookMetaScan.scan(b.bookUrl.toUri(), b.originName)
+                }
+                if (result == null || (result.first.isBlank() && result.second.isBlank())) {
+                    alert("未找到元数据") {
+                        setMessage("该文件中没有可提取的书名/作者信息。\n\n当前支持：EPUB 内嵌元数据、TXT 文件头部（书名：/作者：/《书名》格式）。")
+                        positiveButton("知道了") { }
+                    }.show()
+                    return@launch
+                }
+                val binding = DialogMetaExtractBinding.inflate(layoutInflater)
+                binding.tvName.text = result.first
+                binding.tvAuthor.text = result.second
+                binding.llName.isVisible = result.first.isNotBlank()
+                binding.llAuthor.isVisible = result.second.isNotBlank()
+                binding.tvSource.text = "提取自：${b.originName}"
+                alert("提取元数据") {
+                    customView { binding.root }
+                    positiveButton("应用") {
+                        viewModel.getBook()?.let { bk ->
+                            if (binding.cbName.isChecked && result.first.isNotBlank()) bk.name = result.first
+                            if (binding.cbAuthor.isChecked && result.second.isNotBlank()) bk.author = result.second
+                            viewModel.upBook(bk)
+                            toastOnUi("已按勾选应用")
+                        }
+                    }
+                    negativeButton("取消") { }
+                }.show()
+            } catch (e: Exception) {
+                toastOnUi(e.message ?: "提取失败")
+            } finally {
+                waitDialog.dismiss()
+            }
+        }
+    }
+
     override fun onCompatOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.menu_convert_txt -> convertPdfToTxt()
+
+            R.id.menu_meta_extract -> extractMetadata()
 
             R.id.menu_custom_btn -> {
                 viewModel.bookSource?.customButton?.let {
