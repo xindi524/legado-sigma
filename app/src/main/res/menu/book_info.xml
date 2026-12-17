@@ -93,4 +93,9 @@
         android:title="转为TXT"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/menu_meta_extract"
+        android:title="提取元数据"
+        app:showAsAction="never" />
+
 </menu>
