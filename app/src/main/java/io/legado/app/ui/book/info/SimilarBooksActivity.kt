@@ -231,8 +231,9 @@ class SimilarBooksActivity : AppCompatActivity() {
             // 选中后卡片底部浮出确认按钮
             holder.binding.btnMerge.isVisible = selected != null
             holder.binding.btnMerge.setOnClickListener {
-                val main = list[selected]
-                confirmMerge(main, list.filterIndexed { i, _ -> i != selected })
+                val sel = selected ?: return@setOnClickListener
+                val main = list[sel]
+                confirmMerge(main, list.filterIndexed { i, _ -> i != sel })
             }
         }
     }
