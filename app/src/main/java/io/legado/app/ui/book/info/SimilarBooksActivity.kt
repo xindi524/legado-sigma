@@ -87,20 +87,30 @@ class SimilarBooksActivity : AppCompatActivity() {
         return s.trim('　', ' ', '_', '-', '·').ifBlank { name }
     }
 
-    /** 组内选主书：单选列表 + 显式确认按钮，列表显示书架书名 */
+    /** 组内选主书：自绘 RadioGroup（系统单选在部分主题下不可靠），列表显示书架书名 */
     private fun chooseMain(key: String, list: List<Book>) {
-        val items = list.map { book ->
+        mainChoice = -1
+        val scroll = android.widget.ScrollView(this)
+        val radioGroup = android.widget.RadioGroup(this)
+        radioGroup.orientation = android.widget.LinearLayout.VERTICAL
+        list.forEachIndexed { index, book ->
             val progress = if (book.totalChapterNum > 0)
                 "${book.durChapterIndex + 1}/${book.totalChapterNum}" else "未读"
-            "${book.name}（${book.totalChapterNum}章，进度：$progress）"
-        }.toTypedArray()
-        mainChoice = -1
+            val rb = android.widget.RadioButton(this).apply {
+                id = index
+                text = "${book.name}（${book.totalChapterNum}章，进度：$progress）"
+                setPadding(paddingLeft, paddingTop + 12, paddingRight, paddingBottom + 12)
+            }
+            radioGroup.addView(rb)
+        }
+        radioGroup.setOnCheckedChangeListener { _, checkedId -> mainChoice = checkedId }
+        scroll.addView(radioGroup)
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle("《$key》选择保留的主书")
             .setMessage("选中的书保留，其余书的进度/书签/阅读时长将迁移过来，并从书架移除（不删除原文件）。")
-            .setSingleChoiceItems(items, -1) { _, which -> mainChoice = which }
+            .setView(scroll)
             .setPositiveButton("确认合并") { _, _ ->
-                if (mainChoice >= 0) {
+                if (mainChoice >= 0 && mainChoice < list.size) {
                     confirmMerge(list[mainChoice], list.filterIndexed { i, _ -> i != mainChoice })
                 } else {
                     Toast.makeText(this@SimilarBooksActivity, "请先选择一本保留的书", Toast.LENGTH_SHORT).show()
