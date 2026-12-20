@@ -30,6 +30,7 @@ import io.legado.app.constant.EventBus
 import io.legado.app.constant.Theme
 import io.legado.app.data.appDb
 import androidx.core.view.isVisible
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.legado.app.databinding.DialogMetaExtractBinding
 import java.io.File
 import io.legado.app.data.entities.BaseSource
@@ -291,6 +292,12 @@ class BookInfoActivity :
         // F9: 仅本地书显示"提取元数据"
         menu.findItem(R.id.menu_meta_extract)?.isVisible =
             viewModel.bookData.value?.isLocal ?: false
+        // F12: 本地书且存在其他同名同作者书籍时显示"合并同名书籍"
+        menu.findItem(R.id.menu_merge_same)?.isVisible =
+            viewModel.bookData.value?.let { infoBook ->
+                infoBook.isLocal &&
+                        appDb.bookDao.getBookList(infoBook.name, infoBook.author).size > 1
+            } ?: false
         menu.findItem(R.id.menu_delete_alert)?.isChecked =
             LocalConfig.bookInfoDeleteAlert
         return super.onMenuOpened(featureId, menu)
@@ -399,11 +406,99 @@ class BookInfoActivity :
         }
     }
 
+    /**
+     * F12: 本地书替换合并（参考 Readingo MergeBookActivity）
+     * 将当前书（从书）的阅读进度迁移到所选主书，然后从书架移除当前书（不删除原文件）。
+     * 进度按章节标题精确对齐，对不上时按章节数比例换算；书签按书名+作者挂载天然共享。
+     */
+    private fun mergeSameBook() {
+        val b = book ?: return
+        val others = appDb.bookDao.getBookList(b.name, b.author).filter { it.bookUrl != b.bookUrl }
+        if (others.isEmpty()) {
+            toastOnUi("没有其他同名书籍")
+            return
+        }
+        lifecycleScope.launch {
+            // 1) 选主书：展示各候选的文件名/章节数/进度
+            val items = others.map { main ->
+                val chapterCount = withContext(IO) { appDb.bookChapterDao.getChapterList(main.bookUrl).size }
+                val progress = if (main.totalChapterNum > 0)
+                    "${main.durChapterIndex + 1}/${main.totalChapterNum}" else "未读"
+                "文件：${main.originName.ifBlank { main.bookUrl.substringAfterLast('/') }}（${chapterCount}章，进度：$progress）"
+            }.toTypedArray()
+            MaterialAlertDialogBuilder(this@BookInfoActivity)
+                .setTitle("选择保留的主书")
+                .setMessage("当前《${b.name}》的阅读进度将合并到所选书籍，之后当前书将从书架移除（不删除文件）。")
+                .setItems(items) { _, which ->
+                    confirmMerge(others[which])
+                }
+                .setNegativeButton("取消", null)
+                .show()
+        }
+    }
+
+    /** 合并确认与执行：进度按章节标题对齐迁移，从书条目删除 */
+    private fun confirmMerge(main: Book) {
+        val b = book ?: return
+        MaterialAlertDialogBuilder(this@BookInfoActivity)
+            .setTitle("确认合并")
+            .setMessage(
+                "将《${b.name}》(${b.originName})的进度合并到《${main.name}》(${main.originName})，并从书架移除前者？\n\n" +
+                        "原文件不会被删除。"
+            )
+            .setPositiveButton("合并") { _, _ ->
+                lifecycleScope.launch {
+                    val waitDialog = WaitDialog(this@BookInfoActivity).apply {
+                        show()
+                        setText("正在合并…")
+                    }
+                    try {
+                        val migrated = withContext(IO) {
+                            val mainChapters = appDb.bookChapterDao.getChapterList(main.bookUrl)
+                            val bChapters = appDb.bookChapterDao.getChapterList(b.bookUrl)
+                            // 章节标题精确匹配 → 找到则用主书对应章；否则按比例换算
+                            val matched = mainChapters.firstOrNull { it.title == b.durChapterTitle }
+                            val newDurIndex = if (matched != null) {
+                                matched.index
+                            } else if (bChapters.isNotEmpty() && mainChapters.isNotEmpty()) {
+                                val ratio = (b.durChapterIndex + 1).toDouble() / (bChapters.size + 1)
+                                (ratio * mainChapters.size).toInt().coerceIn(0, mainChapters.size - 1)
+                            } else {
+                                0
+                            }
+                            main.durChapterIndex = newDurIndex
+                            main.durChapterPos = b.durChapterPos
+                            main.durChapterTitle = mainChapters.getOrNull(newDurIndex)?.title ?: main.durChapterTitle
+                            main.durChapterTime = System.currentTimeMillis()
+                            // 从书条目删除（不删除原文件）
+                            LocalBook.deleteBook(b, false)
+                            appDb.bookDao.update(main)
+                            matched != null
+                        }
+                        viewModel.upBook(main)
+                        if (migrated) {
+                            toastOnUi("合并完成，进度已按章节对齐")
+                        } else {
+                            toastOnUi("合并完成，章节未精确匹配已按比例换算")
+                        }
+                    } catch (e: Exception) {
+                        toastOnUi("合并失败：${e.message ?: "未知错误"}")
+                    } finally {
+                        waitDialog.dismiss()
+                    }
+                }
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
     override fun onCompatOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.menu_convert_txt -> convertPdfToTxt()
 
             R.id.menu_meta_extract -> extractMetadata()
+
+            R.id.menu_merge_same -> mergeSameBook()
 
             R.id.menu_custom_btn -> {
                 viewModel.bookSource?.customButton?.let {
