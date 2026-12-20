@@ -20,6 +20,7 @@ object DatabaseMigrations {
             migration_31_32, migration_32_33, migration_33_34, migration_34_35,
             migration_35_36, migration_36_37, migration_37_38, migration_38_39,
             migration_39_40, migration_40_41, migration_41_42, migration_42_43,
+            migration_90_91,
         )
     }
 
@@ -419,3 +420,13 @@ object DatabaseMigrations {
     class Migration_84_85 : AutoMigrationSpec
 
 }
+    /**
+     * F11: (name,author) 唯一索引降级为普通索引
+     * 同名同作者但不同文件(bookUrl)的本地书可共存，不再 REPLACE 互替
+     */
+    private val migration_90_91 = object : Migration(90, 91) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("DROP INDEX IF EXISTS `index_books_name_author`")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_books_name_author` ON `books` (`name`, `author`)")
+        }
+    }
