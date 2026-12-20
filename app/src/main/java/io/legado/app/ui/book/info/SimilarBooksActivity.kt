@@ -29,6 +29,7 @@ import kotlinx.coroutines.withContext
 class SimilarBooksActivity : AppCompatActivity() {
 
     private var groups: List<Pair<String, List<Book>>> = emptyList()
+    private var mainChoice = -1
     private lateinit var adapter: GroupAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,14 +93,14 @@ class SimilarBooksActivity : AppCompatActivity() {
                 "${book.durChapterIndex + 1}/${book.totalChapterNum}" else "未读"
             "${book.name}（${book.totalChapterNum}章，进度：$progress）"
         }.toTypedArray()
-        var selected = -1
+        mainChoice = -1
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle("《$key》选择保留的主书")
             .setMessage("选中的书保留，其余书的进度/书签/阅读时长将迁移过来，并从书架移除（不删除原文件）。")
-            .setSingleChoiceItems(items, -1) { _, which -> selected = which }
+            .setSingleChoiceItems(items, -1) { _, which -> mainChoice = which }
             .setPositiveButton("确认合并") { _, _ ->
-                if (selected >= 0) {
-                    confirmMerge(list[selected], list.filterIndexed { i, _ -> i != selected })
+                if (mainChoice >= 0) {
+                    confirmMerge(list[mainChoice], list.filterIndexed { i, _ -> i != mainChoice })
                 } else {
                     Toast.makeText(this@SimilarBooksActivity, "请先选择一本保留的书", Toast.LENGTH_SHORT).show()
                 }
@@ -122,6 +123,12 @@ class SimilarBooksActivity : AppCompatActivity() {
                             val mainChapters = appDb.bookChapterDao.getChapterList(main.bookUrl)
                             var matchedCount = 0
                             for (slave in slaves) {
+                                // 主书详情沿用被替换书的封面/简介/作者（书名不变，保证书签/时长挂载一致）
+                                main.author = slave.author
+                                main.coverUrl = slave.coverUrl ?: main.coverUrl
+                                main.customCoverUrl = slave.customCoverUrl ?: main.customCoverUrl
+                                main.intro = slave.intro ?: main.intro
+                                main.customIntro = slave.customIntro ?: main.customIntro
                                 val slaveChapters = appDb.bookChapterDao.getChapterList(slave.bookUrl)
                                 val matched = mainChapters.firstOrNull { it.title == slave.durChapterTitle }
                                 val newDurIndex = if (matched != null) {
