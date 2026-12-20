@@ -98,9 +98,4 @@
         android:title="提取元数据"
         app:showAsAction="never" />
 
-    <item
-        android:id="@+id/menu_merge_same"
-        android:title="查找相似书籍"
-        app:showAsAction="never" />
-
 </menu>
