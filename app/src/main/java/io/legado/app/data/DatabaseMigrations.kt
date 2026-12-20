@@ -20,7 +20,7 @@ object DatabaseMigrations {
             migration_31_32, migration_32_33, migration_33_34, migration_34_35,
             migration_35_36, migration_36_37, migration_37_38, migration_38_39,
             migration_39_40, migration_40_41, migration_41_42, migration_42_43,
-            migration_90_91,
+            migration_89_90, migration_90_91,
         )
     }
 
@@ -429,4 +429,12 @@ object DatabaseMigrations {
             db.execSQL("DROP INDEX IF EXISTS `index_books_name_author`")
             db.execSQL("CREATE INDEX IF NOT EXISTS `index_books_name_author` ON `books` (`name`, `author`)")
         }
+    }
+
+    /**
+     * 89→90：lyc 历史升版，实体无变更（仅版本号+AutoMigration 声明，schema 90.json 从未提交），
+     * 故为空迁移。此前 AutoMigration(89,90) 因缺 90.json 无法编译，改手动实现。
+     */
+    private val migration_89_90 = object : Migration(89, 90) {
+        override fun migrate(db: SupportSQLiteDatabase) = Unit
     }
