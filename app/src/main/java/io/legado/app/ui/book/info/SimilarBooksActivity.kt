@@ -138,7 +138,8 @@ class SimilarBooksActivity : AppCompatActivity() {
                                     val ratio = (slave.durChapterIndex + 1).toDouble() / (slaveChapters.size + 1)
                                     (ratio * mainChapters.size).toInt().coerceIn(0, mainChapters.size - 1)
                                 } else 0
-                                if (newDurIndex > main.durChapterIndex || matched != null) {
+                                // 进度取最深（章节号最大者），标题精确匹配也不回退已有进度
+                                if (newDurIndex > main.durChapterIndex) {
                                     main.durChapterIndex = newDurIndex
                                     main.durChapterPos = slave.durChapterPos
                                     main.durChapterTitle = mainChapters.getOrNull(newDurIndex)?.title
