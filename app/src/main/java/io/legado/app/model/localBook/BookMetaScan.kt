@@ -52,7 +52,8 @@ object BookMetaScan {
     /** 裸书名候选中的必含排除字 */
     private val bareWordForbiddenChars = setOf('的', '所')
 
-    fun scan(uri: Uri, fileName: String): Pair<String, String>? {
+    /** 返回 Triple(书名, 作者, 简介)，简介可能为空串；无法提取返回 null */
+    fun scan(uri: Uri, fileName: String): Triple<String, String, String>? {
         return when {
             fileName.endsWith(".epub", true) -> runCatching { scanEpub(uri) }.getOrNull()
             fileName.endsWith(".txt", true) -> runCatching { scanTxt(uri, fileName) }.getOrNull()
@@ -61,7 +62,7 @@ object BookMetaScan {
     }
 
     /** EPUB：META-INF/container.xml 定位 OPF → dc:title / dc:creator（两遍遍历） */
-    private fun scanEpub(uri: Uri): Pair<String, String>? {
+    private fun scanEpub(uri: Uri): Triple<String, String, String>? {
         var opfPath: String? = null
         appCtx.contentResolver.openInputStream(uri)?.use { input ->
             ZipInputStream(input).use { zip ->
@@ -79,10 +80,11 @@ object BookMetaScan {
 
         var name: String? = null
         var author: String? = null
+        var intro: String? = null
         appCtx.contentResolver.openInputStream(uri)?.use { input ->
             ZipInputStream(input).use { zip ->
                 var entry: ZipEntry?
-                while (name == null || author == null) {
+                while (name == null || author == null || intro == null) {
                     entry = zip.nextEntry ?: break
                     if (entry.name == path) {
                         val xml = zip.readBytes().toString(Charsets.UTF_8)
@@ -90,16 +92,18 @@ object BookMetaScan {
                             .find(xml)?.groupValues?.get(1)?.trim()
                         author = Regex("<dc:creator[^>]*>([^<]+)</dc:creator>")
                             .find(xml)?.groupValues?.get(1)?.trim()
+                        intro = Regex("<dc:description[^>]*>([\\s\\S]+?)</dc:description>")
+                            .find(xml)?.groupValues?.get(1)?.trim()
                     }
                 }
             }
         }
         if (name.isNullOrBlank() && author.isNullOrBlank()) return null
-        return Pair(name ?: "", author ?: "")
+        return Triple(name ?: "", author ?: "", intro ?: "")
     }
 
     /** TXT：头部结构化解析（Readingo 算法移植） */
-    private fun scanTxt(uri: Uri, fileName: String): Pair<String, String>? {
+    private fun scanTxt(uri: Uri, fileName: String): Triple<String, String, String>? {
         val rawHead = readHead(uri) ?: return null
 
         // 预清洗：去 BOM → 删广告串 → 统一换行 → 压缩空行
@@ -123,8 +127,46 @@ object BookMetaScan {
             ?: bookNameRegex.find(info)?.groupValues?.get(1)?.trim()
             ?: cleanBareName(fileBase)
 
-        if (name.isBlank() && author.isBlank()) return null
-        return Pair(name, author)
+        // 简介提取（Readingo 同款）："内容简介"/"[文案]"/"简介"标记行之后到正文起点之间的文本
+        val intro = extractIntro(head)
+        if (name.isBlank() && author.isBlank() && intro.isBlank()) return null
+        return Triple(name, author, intro)
+    }
+
+    /** 正文起点（Readingo b 正则）：第一章/正文/(求收藏 */
+    private val tocStartPatterns = listOf(
+        Regex("\\n\\s*第[一二三四五六七八九十百千0-9]+[章回节]"),
+        Regex("\\n\\s*正文"),
+        Regex("\\n\\s*\\(.*?求收藏")
+    )
+
+    /** 简介标记 */
+    private val introMarks = listOf("内容简介", "[文案]", "简介", "内容简介：", "简介：")
+
+    /** 简介 = 标记行之后到正文起点之间的非空行拼接 */
+    private fun extractIntro(head: String): String {
+        var start = -1
+        var markLen = 0
+        for (mark in introMarks) {
+            val idx = head.indexOf(mark)
+            if (idx >= 0 && (start < 0 || idx < start)) {
+                start = idx
+                markLen = mark.length
+            }
+        }
+        if (start < 0) return ""
+        val after = head.substring(start + markLen)
+        var end = after.length
+        for (p in tocStartPatterns) {
+            val m = p.find(after)
+            if (m != null && m.range.first < end) end = m.range.first
+        }
+        return after.substring(0, end)
+            .split('\n')
+            .map { it.trim('　', ' ') }
+            .filter { it.isNotBlank() }
+            .joinToString("\n")
+            .trim()
     }
 
     /** 读文件头并按检测编码解码 */
