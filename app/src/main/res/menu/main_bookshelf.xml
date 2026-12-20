@@ -35,12 +35,6 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/menu_similar_books"
-        android:icon="@drawable/ic_search"
-        android:title="查找相似书籍"
-        app:showAsAction="never" />
-
-    <item
         android:id="@+id/menu_bookshelf_manage"
         android:icon="@drawable/ic_arrange"
         android:title="@string/bookshelf_management"
