@@ -15,6 +15,7 @@ import io.legado.app.R
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
 import io.legado.app.model.localBook.LocalBook
+import io.legado.app.model.localBook.TextFile
 import io.legado.app.ui.widget.image.CoverImageView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -130,18 +131,50 @@ class SimilarBooksActivity : AppCompatActivity() {
                                 main.intro = slave.intro ?: main.intro
                                 main.customIntro = slave.customIntro ?: main.customIntro
                                 val slaveChapters = appDb.bookChapterDao.getChapterList(slave.bookUrl)
-                                val matched = mainChapters.firstOrNull { it.title == slave.durChapterTitle }
-                                val newDurIndex = if (matched != null) {
-                                    matchedCount++
-                                    matched.index
-                                } else if (slaveChapters.isNotEmpty() && mainChapters.isNotEmpty()) {
+                                // 进度对齐三级：文字锚点（Readingo 同款思路，最准）→ 章节标题 → 比例换算
+                                var newDurIndex = -1
+                                var newDurPos = slave.durChapterPos
+                                // 一级：文字锚点——从书当前读的正文片段在主书全文中搜索落点
+                                val slaveCh = slaveChapters.getOrNull(slave.durChapterIndex)
+                                if (slaveCh != null) {
+                                    val slaveText = TextFile.getContent(slave, slaveCh)
+                                    val anchorStart = (slave.durChapterPos - 20).coerceIn(0, (slaveText.length - 60).coerceAtLeast(0))
+                                    val anchor = slaveText.substring(anchorStart, minOf(anchorStart + 60, slaveText.length))
+                                        .replace(Regex("\\s+"), "")
+                                    if (anchor.length >= 20) {
+                                        outer@ for (ch in mainChapters) {
+                                            val chText = TextFile.getContent(main, ch)
+                                            val plain = chText.replace(Regex("\\s+"), "")
+                                            val hit = plain.indexOf(anchor)
+                                            if (hit >= 0) {
+                                                newDurIndex = ch.index
+                                                // 锚点命中的段落号作为段内位置
+                                                val paraIdx = chText.split('\n')
+                                                    .indexOfFirst { it.replace(Regex("\\s+"), "").contains(anchor) }
+                                                if (paraIdx >= 0) newDurPos = paraIdx
+                                                matchedCount++
+                                                break@outer
+                                            }
+                                        }
+                                    }
+                                }
+                                // 二级：章节标题精确匹配
+                                if (newDurIndex < 0) {
+                                    val matched = mainChapters.firstOrNull { it.title == slave.durChapterTitle }
+                                    if (matched != null) {
+                                        newDurIndex = matched.index
+                                        matchedCount++
+                                    }
+                                }
+                                // 三级：比例换算
+                                if (newDurIndex < 0 && slaveChapters.isNotEmpty() && mainChapters.isNotEmpty()) {
                                     val ratio = (slave.durChapterIndex + 1).toDouble() / (slaveChapters.size + 1)
-                                    (ratio * mainChapters.size).toInt().coerceIn(0, mainChapters.size - 1)
-                                } else 0
-                                // 进度取最深（章节号最大者），标题精确匹配也不回退已有进度
+                                    newDurIndex = (ratio * mainChapters.size).toInt().coerceIn(0, mainChapters.size - 1)
+                                }
+                                // 进度取最深（章节号最大者），精确匹配也不回退已有进度
                                 if (newDurIndex > main.durChapterIndex) {
                                     main.durChapterIndex = newDurIndex
-                                    main.durChapterPos = slave.durChapterPos
+                                    main.durChapterPos = newDurPos
                                     main.durChapterTitle = mainChapters.getOrNull(newDurIndex)?.title
                                     main.durChapterTime = System.currentTimeMillis()
                                 }
