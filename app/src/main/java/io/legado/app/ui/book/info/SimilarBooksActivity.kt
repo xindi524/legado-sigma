@@ -85,20 +85,24 @@ class SimilarBooksActivity : AppCompatActivity() {
         return s.trim('　', ' ', '_', '-', '·').ifBlank { name }
     }
 
-    /** 组内选主书：对话框列出组内书籍，选中的保留，其余迁移进度/书签/时长并移除书架条目 */
+    /** 组内选主书：单选列表 + 显式确认按钮，列表显示书架书名 */
     private fun chooseMain(key: String, list: List<Book>) {
         val items = list.map { book ->
             val progress = if (book.totalChapterNum > 0)
                 "${book.durChapterIndex + 1}/${book.totalChapterNum}" else "未读"
-            "保留此本：${book.originName.ifBlank { book.name }}（${book.totalChapterNum}章，进度：$progress）"
-        }
+            "${book.name}（${book.totalChapterNum}章，进度：$progress）"
+        }.toTypedArray()
+        var selected = -1
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle("《$key》选择保留的主书")
             .setMessage("选中的书保留，其余书的进度/书签/阅读时长将迁移过来，并从书架移除（不删除原文件）。")
-            .setItems(items.toTypedArray()) { _, which ->
-                val main = list[which]
-                val slaves = list.filter { it.bookUrl != main.bookUrl }
-                confirmMerge(main, slaves)
+            .setSingleChoiceItems(items, -1) { _, which -> selected = which }
+            .setPositiveButton("确认合并") { _, _ ->
+                if (selected >= 0) {
+                    confirmMerge(list[selected], list.filterIndexed { i, _ -> i != selected })
+                } else {
+                    Toast.makeText(this@SimilarBooksActivity, "请先选择一本保留的书", Toast.LENGTH_SHORT).show()
+                }
             }
             .setNegativeButton("取消", null)
             .show()
@@ -109,7 +113,7 @@ class SimilarBooksActivity : AppCompatActivity() {
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle("确认合并")
             .setMessage(
-                "保留《${main.originName.ifBlank { main.name }}》，其余 ${slaves.size} 本的进度/书签/阅读时长将合并进来并从书架移除。\n原文件都不会被删除。"
+                "保留《${main.name}》，其余 ${slaves.size} 本的进度/书签/阅读时长将合并进来并从书架移除。\n原文件都不会被删除。"
             )
             .setPositiveButton("合并") { _, _ ->
                 lifecycleScope.launch {
@@ -190,7 +194,7 @@ class SimilarBooksActivity : AppCompatActivity() {
             holder.binding.llMembers.removeAllViews()
             for (book in list) {
                 val member = io.legado.app.databinding.ItemSimilarMemberBinding.inflate(layoutInflater)
-                member.tvName.text = book.originName.ifBlank { book.name }
+                member.tvName.text = book.name
                 val progress = if (book.totalChapterNum > 0)
                     "${book.durChapterIndex + 1}/${book.totalChapterNum}" else "未读"
                 member.tvInfo.text = "${book.totalChapterNum}章 · 进度 $progress"
