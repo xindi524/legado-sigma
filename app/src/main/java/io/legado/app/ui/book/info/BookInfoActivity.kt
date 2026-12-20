@@ -363,7 +363,7 @@ class BookInfoActivity :
                 val result = withContext(IO) {
                     BookMetaScan.scan(b.bookUrl.toUri(), b.originName)
                 }
-                if (result == null || (result.first.isBlank() && result.second.isBlank())) {
+                if (result == null || (result.first.isBlank() && result.second.isBlank() && result.third.isBlank())) {
                     alert("未找到元数据") {
                         setMessage("该文件中没有可提取的书名/作者信息。\n\n当前支持：EPUB 内嵌元数据、TXT 文件头部（书名：/作者：/《书名》格式）。")
                         positiveButton("知道了") { }
@@ -373,8 +373,10 @@ class BookInfoActivity :
                 val binding = DialogMetaExtractBinding.inflate(layoutInflater)
                 binding.tvName.text = result.first
                 binding.tvAuthor.text = result.second
+                binding.tvIntro.text = result.third
                 binding.llName.isVisible = result.first.isNotBlank()
                 binding.llAuthor.isVisible = result.second.isNotBlank()
+                binding.llIntro.isVisible = result.third.isNotBlank()
                 binding.tvSource.text = "提取自：${b.originName}"
                 alert("提取元数据") {
                     customView { binding.root }
@@ -382,6 +384,7 @@ class BookInfoActivity :
                         viewModel.getBook()?.let { bk ->
                             if (binding.cbName.isChecked && result.first.isNotBlank()) bk.name = result.first
                             if (binding.cbAuthor.isChecked && result.second.isNotBlank()) bk.author = result.second
+                            if (binding.cbIntro.isChecked && result.third.isNotBlank()) bk.intro = result.third
                             viewModel.upBook(bk)
                             toastOnUi("已按勾选应用")
                         }
