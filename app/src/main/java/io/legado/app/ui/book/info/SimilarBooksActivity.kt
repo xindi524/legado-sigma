@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import io.legado.app.R
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
+import io.legado.app.help.BookHelp
 import io.legado.app.model.localBook.LocalBook
 import io.legado.app.model.localBook.TextFile
 import io.legado.app.ui.widget.image.CoverImageView
@@ -175,7 +176,9 @@ class SimilarBooksActivity : AppCompatActivity() {
                                         )
                                     )
                                 }
-                                LocalBook.deleteBook(slave, false)
+                                // 从书架删除从书记录并清缓存；封面文件保留（主书已沿用同路径）
+                                appDb.bookDao.delete(slave)
+                                BookHelp.clearCache(slave)
                             }
                             appDb.bookDao.update(main)
                             matchedCount > 0
