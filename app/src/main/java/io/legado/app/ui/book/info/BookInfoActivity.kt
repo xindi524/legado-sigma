@@ -29,6 +29,7 @@ import io.legado.app.constant.BookType
 import io.legado.app.constant.EventBus
 import io.legado.app.constant.Theme
 import io.legado.app.data.appDb
+import io.legado.app.ui.book.info.SimilarBooksActivity
 import androidx.core.view.isVisible
 import io.legado.app.databinding.DialogMetaExtractBinding
 import java.io.File
@@ -291,6 +292,9 @@ class BookInfoActivity :
         // F9: 仅本地书显示"提取元数据"
         menu.findItem(R.id.menu_meta_extract)?.isVisible =
             viewModel.bookData.value?.isLocal ?: false
+        // F12: 本地书显示"查找相似书籍"（扫描结果在 SimilarBooksActivity 内自行判断）
+        menu.findItem(R.id.menu_merge_same)?.isVisible =
+            viewModel.bookData.value?.isLocal ?: false
         menu.findItem(R.id.menu_delete_alert)?.isChecked =
             LocalConfig.bookInfoDeleteAlert
         return super.onMenuOpened(featureId, menu)
@@ -487,6 +491,8 @@ class BookInfoActivity :
             R.id.menu_convert_txt -> convertPdfToTxt()
 
             R.id.menu_meta_extract -> extractMetadata()
+
+            R.id.menu_merge_same -> startActivity<SimilarBooksActivity>()
 
             R.id.menu_custom_btn -> {
                 viewModel.bookSource?.customButton?.let {
