@@ -291,12 +291,6 @@ class BookInfoActivity :
         // F9: 仅本地书显示"提取元数据"
         menu.findItem(R.id.menu_meta_extract)?.isVisible =
             viewModel.bookData.value?.isLocal ?: false
-        // F12: 本地书且存在其他同名同作者书籍时显示"合并同名书籍"
-        menu.findItem(R.id.menu_merge_same)?.isVisible =
-            viewModel.bookData.value?.let { infoBook ->
-                infoBook.isLocal &&
-                        appDb.bookDao.getBookList(infoBook.name, infoBook.author).size > 1
-            } ?: false
         menu.findItem(R.id.menu_delete_alert)?.isChecked =
             LocalConfig.bookInfoDeleteAlert
         return super.onMenuOpened(featureId, menu)
@@ -493,8 +487,6 @@ class BookInfoActivity :
             R.id.menu_convert_txt -> convertPdfToTxt()
 
             R.id.menu_meta_extract -> extractMetadata()
-
-            R.id.menu_merge_same -> mergeSameBook()
 
             R.id.menu_custom_btn -> {
                 viewModel.bookSource?.customButton?.let {
