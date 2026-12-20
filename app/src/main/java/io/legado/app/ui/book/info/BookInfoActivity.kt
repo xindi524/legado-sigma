@@ -391,7 +391,11 @@ class BookInfoActivity :
                             if (binding.cbName.isChecked && result.first.isNotBlank()) bk.name = result.first
                             if (binding.cbAuthor.isChecked && result.second.isNotBlank()) bk.author = result.second
                             if (binding.cbIntro.isChecked && result.third.isNotBlank()) bk.intro = result.third
-                            viewModel.upBook(bk)
+                            // upBook 只刷新界面缓存不落库，必须显式 update 否则刷新后变回原值
+                            lifecycleScope.launch {
+                                withContext(IO) { appDb.bookDao.update(bk) }
+                                viewModel.upBook(bk)
+                            }
                             toastOnUi("已按勾选应用")
                         }
                     }
