@@ -196,6 +196,10 @@ interface BookDao {
     @Query("update books set `group` = `group` - :group where `group` & :group > 0")
     fun removeGroup(group: Long)
 
+    /** F12: 同名同作者的全部书籍（不同来源/文件可共存） */
+    @Query("select * from books where name = :name and author = :author")
+    fun getBookList(name: String, author: String): List<Book>
+
     @Query("delete from books where type & ${BookType.notShelf} > 0")
     fun deleteNotShelfBook()
 }
