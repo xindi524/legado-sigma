@@ -100,7 +100,7 @@
 
     <item
         android:id="@+id/menu_merge_same"
-        android:title="合并同名书籍"
+        android:title="查找相似书籍"
         app:showAsAction="never" />
 
 </menu>
