@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
+import io.legado.app.data.entities.ReadRecord
 import io.legado.app.model.localBook.LocalBook
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -137,6 +138,24 @@ class SimilarBooksActivity : AppCompatActivity() {
                                     main.durChapterPos = slave.durChapterPos
                                     main.durChapterTitle = mainChapters.getOrNull(newDurIndex)?.title
                                     main.durChapterTime = System.currentTimeMillis()
+                                }
+                                // 书签迁移：改挂主书名/作者（time 主键天然不冲突）
+                                appDb.bookmarkDao.getByBook(slave.name, slave.author).forEach { mark ->
+                                    appDb.bookmarkDao.insert(mark.copy(bookName = main.name, bookAuthor = main.author))
+                                }
+                                // 阅读时长迁移：按设备累加到主书记录（F10 热力图数据源）
+                                val allRecords = appDb.readRecordDao.all
+                                allRecords.filter { it.bookName == slave.name }.forEach { rec ->
+                                    val mainRec = allRecords.firstOrNull {
+                                        it.deviceId == rec.deviceId && it.bookName == main.name
+                                    }
+                                    appDb.readRecordDao.insert(
+                                        ReadRecord(
+                                            rec.deviceId, main.name,
+                                            (mainRec?.readTime ?: 0L) + rec.readTime,
+                                            maxOf(rec.lastRead, mainRec?.lastRead ?: 0L)
+                                        )
+                                    )
                                 }
                                 LocalBook.deleteBook(slave, false)
                             }
