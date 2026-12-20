@@ -165,6 +165,10 @@
         <activity
             android:name=".ui.book.info.BookInfoActivity"
             android:launchMode="singleTop" />
+        <!-- F12 查找相似书籍 -->
+        <activity
+            android:name=".ui.book.info.SimilarBooksActivity"
+            android:launchMode="singleTop" />
         <!-- 书籍信息编辑 -->
         <activity
             android:name=".ui.book.info.edit.BookInfoEditActivity"
