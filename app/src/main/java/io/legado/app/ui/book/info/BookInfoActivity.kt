@@ -30,7 +30,6 @@ import io.legado.app.constant.EventBus
 import io.legado.app.constant.Theme
 import io.legado.app.data.appDb
 import androidx.core.view.isVisible
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.legado.app.databinding.DialogMetaExtractBinding
 import java.io.File
 import io.legado.app.data.entities.BaseSource
@@ -353,6 +352,135 @@ class BookInfoActivity :
                 waitDialog.dismiss()
             }
         }
+    }
+
+    /**
+     * F9: 从本地文件提取元数据（EPUB 内嵌 metadata / TXT 文件头），勾选后应用到书籍
+     * 导入流程不自动处理，文件名始终显示在详情页"来源"栏
+     */
+    private fun extractMetadata() {
+        val b = book ?: return
+        lifecycleScope.launch {
+            val waitDialog = WaitDialog(this@BookInfoActivity).apply {
+                show()
+                setText("正在提取元数据…")
+            }
+            try {
+                val result = withContext(IO) {
+                    BookMetaScan.scan(b.bookUrl.toUri(), b.originName)
+                }
+                if (result == null || (result.first.isBlank() && result.second.isBlank() && result.third.isBlank())) {
+                    alert("未找到元数据") {
+                        setMessage("该文件中没有可提取的书名/作者信息。\n\n当前支持：EPUB 内嵌元数据、TXT 文件头部（书名：/作者：/《书名》格式）。")
+                        positiveButton("知道了") { }
+                    }.show()
+                    return@launch
+                }
+                val binding = DialogMetaExtractBinding.inflate(layoutInflater)
+                binding.tvName.text = result.first
+                binding.tvAuthor.text = result.second
+                binding.tvIntro.text = result.third
+                binding.llName.isVisible = result.first.isNotBlank()
+                binding.llAuthor.isVisible = result.second.isNotBlank()
+                binding.llIntro.isVisible = result.third.isNotBlank()
+                binding.tvSource.text = "提取自：${b.originName}"
+                alert("提取元数据") {
+                    customView { binding.root }
+                    positiveButton("应用") {
+                        viewModel.getBook()?.let { bk ->
+                            if (binding.cbName.isChecked && result.first.isNotBlank()) bk.name = result.first
+                            if (binding.cbAuthor.isChecked && result.second.isNotBlank()) bk.author = result.second
+                            if (binding.cbIntro.isChecked && result.third.isNotBlank()) bk.intro = result.third
+                            viewModel.upBook(bk)
+                            toastOnUi("已按勾选应用")
+                        }
+                    }
+                    negativeButton("取消") { }
+                }.show()
+            } catch (e: Exception) {
+                toastOnUi(e.message ?: "提取失败")
+            } finally {
+                waitDialog.dismiss()
+            }
+        }
+    }
+
+    /**
+     * F12: 本地书替换合并（参考 Readingo MergeBookActivity）
+     * 将当前书（从书）的阅读进度迁移到所选主书，然后从书架移除当前书（不删除原文件）。
+     * 进度按章节标题精确对齐，对不上时按章节数比例换算；书签按书名+作者挂载天然共享。
+     */
+    private fun mergeSameBook() {
+        val b = book ?: return
+        val others = appDb.bookDao.getBookList(b.name, b.author).filter { it.bookUrl != b.bookUrl }
+        if (others.isEmpty()) {
+            toastOnUi("没有其他同名书籍")
+            return
+        }
+        lifecycleScope.launch {
+            val items = others.map { main ->
+                val chapterCount = withContext(IO) { appDb.bookChapterDao.getChapterList(main.bookUrl).size }
+                val progress = if (main.totalChapterNum > 0)
+                    "${main.durChapterIndex + 1}/${main.totalChapterNum}" else "未读"
+                "文件：${main.originName.ifBlank { main.bookUrl.substringAfterLast('/') }}（${chapterCount}章，进度：$progress）"
+            }
+            alert("查找相似书籍") {
+                setMessage("发现与《${b.name}》同名的其他书籍，选择保留哪一本，另一本（${b.originName}）的进度将合并过来并从书架移除（不删除文件）。")
+                items(items as List<CharSequence>) { _, which ->
+                    confirmMerge(others[which])
+                }
+                negativeButton("取消") { }
+            }.show()
+        }
+    }
+
+    /** 合并执行：进度按章节标题对齐迁移，从书条目删除（不删除原文件） */
+    private fun confirmMerge(main: Book) {
+        val b = book ?: return
+        alert("确认合并") {
+            setMessage("将${b.originName}的进度合并到${main.originName}，并从书架移除${b.originName}？原文件不会被删除。")
+            positiveButton("合并") {
+                lifecycleScope.launch {
+                    val waitDialog = WaitDialog(this@BookInfoActivity).apply {
+                        show()
+                        setText("正在合并…")
+                    }
+                    try {
+                        val matched = withContext(IO) {
+                            val mainChapters = appDb.bookChapterDao.getChapterList(main.bookUrl)
+                            val bChapters = appDb.bookChapterDao.getChapterList(b.bookUrl)
+                            val matchedChapter = mainChapters.firstOrNull { it.title == b.durChapterTitle }
+                            val newDurIndex = if (matchedChapter != null) {
+                                matchedChapter.index
+                            } else if (bChapters.isNotEmpty() && mainChapters.isNotEmpty()) {
+                                val ratio = (b.durChapterIndex + 1).toDouble() / (bChapters.size + 1)
+                                (ratio * mainChapters.size).toInt().coerceIn(0, mainChapters.size - 1)
+                            } else {
+                                0
+                            }
+                            main.durChapterIndex = newDurIndex
+                            main.durChapterPos = b.durChapterPos
+                            main.durChapterTitle = mainChapters.getOrNull(newDurIndex)?.title ?: main.durChapterTitle
+                            main.durChapterTime = System.currentTimeMillis()
+                            LocalBook.deleteBook(b, false)
+                            appDb.bookDao.update(main)
+                            matchedChapter != null
+                        }
+                        viewModel.upBook(main)
+                        if (matched) {
+                            toastOnUi("合并完成，进度已按章节对齐")
+                        } else {
+                            toastOnUi("合并完成，章节未精确匹配已按比例换算")
+                        }
+                    } catch (e: Exception) {
+                        toastOnUi("合并失败：${e.message ?: "未知错误"}")
+                    } finally {
+                        waitDialog.dismiss()
+                    }
+                }
+            }
+            negativeButton("取消") { }
+        }.show()
     }
 
     /**
