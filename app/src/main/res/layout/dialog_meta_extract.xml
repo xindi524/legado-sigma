@@ -54,6 +54,32 @@
             android:textIsSelectable="true" />
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/ll_intro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="top"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/cb_intro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="简介" />
+
+        <TextView
+            android:id="@+id/tv_intro"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="4"
+            android:textIsSelectable="true" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tv_source"
         android:layout_width="match_parent"
