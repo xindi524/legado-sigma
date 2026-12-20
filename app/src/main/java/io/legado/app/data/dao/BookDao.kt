@@ -196,6 +196,14 @@ interface BookDao {
     @Query("update books set `group` = `group` - :group where `group` & :group > 0")
     fun removeGroup(group: Long)
 
+    /** F12: 全部本地书籍（相似书籍扫描用） */
+    @Query(
+        """
+        select * from books where type & ${BookType.local} > 0
+        """
+    )
+    fun getLocalBooks(): List<Book>
+
     /** F12: 同名同作者的全部书籍（不同来源/文件可共存） */
     @Query("select * from books where name = :name and author = :author")
     fun getBookList(name: String, author: String): List<Book>
