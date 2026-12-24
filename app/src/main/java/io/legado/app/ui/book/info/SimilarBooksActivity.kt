@@ -170,8 +170,8 @@ class SimilarBooksActivity : AppCompatActivity() {
                             // 2. 条目指向新文件，旧章节数据删除，按新文件重新分章
                             keeper.bookUrl = file.bookUrl
                             keeper.originName = file.originName
-                            keeper.lastUpdateTime = file.lastUpdateTime
-                            appDb.bookChapterDao.delete(oldBookUrl)
+                            keeper.latestChapterTime = file.latestChapterTime
+                            appDb.bookChapterDao.delByBook(oldBookUrl)
                             val newChapters = TextFile.getChapterList(keeper)
                             appDb.bookChapterDao.insert(*newChapters.toTypedArray())
                             // 3. 进度对齐三级：文字锚点 → 章节标题 → 比例
