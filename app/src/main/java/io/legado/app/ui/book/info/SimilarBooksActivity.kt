@@ -4,19 +4,18 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.ViewGroup
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import androidx.lifecycle.lifecycleScope
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.legado.app.R
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
+import io.legado.app.data.entities.ReadRecord
 import io.legado.app.help.book.BookHelp
-import io.legado.app.model.localBook.LocalBook
 import io.legado.app.model.localBook.TextFile
 import io.legado.app.ui.widget.image.CoverImageView
 import kotlinx.coroutines.Dispatchers
@@ -25,9 +24,10 @@ import kotlinx.coroutines.withContext
 
 /**
  * F12: 查找相似书籍（参考 Readingo SimilarNameActivity）
- * 扫描全部本地书，按《》提取规则归组：提取后书名相同即视为相似（不要求 name+author 完全一致），
- * 如《金瓶梅 (多图)》与《金瓶梅 [兰陵笑笑生]》同组。
- * 用户自主选择组内保留哪一本为主书，其余书的进度/书签/阅读时长全部迁移后从书架移除（不删除原文件）。
+ * 扫描全部本地书，按《》提取规则归组：提取后书名相同即视为相似（不要求 name+author 完全一致）。
+ * 场景：旧书 86 章读完、书架信息已整理好 → 新文件 106 章 → 用户选新文件替换：
+ * 书架条目保留旧书的封面/详情/分组/标签/阅读进度，文件换成新文件，进度自动对齐（86章继续读）。
+ * 合并范围：进度 + 书签 + 阅读时长（F10 热力图数据源）全部迁移，原文件不删除。
  */
 class SimilarBooksActivity : AppCompatActivity() {
 
@@ -90,106 +90,145 @@ class SimilarBooksActivity : AppCompatActivity() {
         return s.trim('　', ' ', '_', '-', '·').ifBlank { name }
     }
 
-    /** 确认合并 */
-    private fun confirmMerge(main: Book, slaves: List<Book>) {
+    /**
+     * 组内选择替换文件：选中哪份文件，书架条目就用另一本（保留者）的壳——
+     * 封面/详情/分组/标签/阅读进度全部是保留者原样，文件换成选中的，进度自动对齐。
+     */
+    private fun chooseMain(key: String, list: List<Book>) {
+        mainChoiceMap.remove(key.hashCode())
+        val scroll = android.widget.ScrollView(this)
+        val radioGroup = android.widget.RadioGroup(this)
+        radioGroup.orientation = android.widget.LinearLayout.VERTICAL
+        list.forEachIndexed { index, book ->
+            val progress = if (book.totalChapterNum > 0)
+                "${book.durChapterIndex + 1}/${book.totalChapterNum}" else "未读"
+            val rb = android.widget.RadioButton(this).apply {
+                id = index
+                text = "使用此文件：${book.name}（${book.totalChapterNum}章，进度：$progress）"
+                setPadding(paddingLeft, paddingTop + 12, paddingRight, paddingBottom + 12)
+            }
+            radioGroup.addView(rb)
+        }
+        radioGroup.setOnCheckedChangeListener { _, checkedId ->
+            mainChoiceMap[key.hashCode()] = checkedId
+            adapter.notifyDataSetChanged()
+        }
+        scroll.addView(radioGroup)
         androidx.appcompat.app.AlertDialog.Builder(this)
-            .setTitle("确认合并")
+            .setTitle("《$key》选择替换后使用的文件")
+            .setMessage("书架条目沿用另一本的封面/详情/分组/标签/阅读进度，文件换成你选中的这份，进度自动对齐到新文件的对应章节。")
+            .setView(scroll)
+            .setPositiveButton("确认替换") { _, _ ->
+                val chosen = mainChoiceMap[key.hashCode()]
+                if (chosen != null && chosen in list.indices) {
+                    val file = list[chosen]
+                    val keeper = list.firstOrNull { it.bookUrl != file.bookUrl }
+                    if (keeper != null) confirmMerge(keeper, file)
+                } else {
+                    Toast.makeText(this, "请先选择一份文件", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    /**
+     * 确认替换：keeper（保留的书架条目）信息原样不动，文件换成 file 的，
+     * 章节按新文件重新划分，进度按"文字锚点→章节标题→比例"对齐到新章节列表后从原位置继续。
+     * file 条目从书架移除（不删除原文件），其阅读时长累加进保留条目。
+     */
+    private fun confirmMerge(keeper: Book, file: Book) {
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("确认替换")
             .setMessage(
-                "保留《${main.name}》，其余 ${slaves.size} 本的进度/书签/阅读时长将合并进来并从书架移除。\n原文件都不会被删除。"
+                "书架条目《${keeper.name}》保留：封面/详情/分组/标签/阅读进度不变。\n" +
+                        "文件替换为：${file.originName.ifBlank { file.name }}（${file.totalChapterNum}章）。\n" +
+                        "进度将自动对齐到新文件中的对应章节，从当前位置继续读。\n\n" +
+                        "《${file.name}》的条目将从书架移除（不删除原文件）。"
             )
-            .setPositiveButton("合并") { _, _ ->
+            .setPositiveButton("替换") { _, _ ->
                 lifecycleScope.launch {
+                    val waitDialog = androidx.appcompat.app.AlertDialog.Builder(this@SimilarBooksActivity)
+                        .setTitle("正在替换文件并对齐进度…").setCancelable(false).create()
+                    waitDialog.show()
                     try {
                         val aligned = withContext(Dispatchers.IO) {
-                            val mainChapters = appDb.bookChapterDao.getChapterList(main.bookUrl)
-                            var matchedCount = 0
-                            for (slave in slaves) {
-                                // 主书详情沿用被替换书的封面/简介/作者（书名不变，保证书签/时长挂载一致）
-                                main.author = slave.author
-                                main.coverUrl = slave.coverUrl ?: main.coverUrl
-                                main.customCoverUrl = slave.customCoverUrl ?: main.customCoverUrl
-                                main.intro = slave.intro ?: main.intro
-                                main.customIntro = slave.customIntro ?: main.customIntro
-                                val slaveChapters = appDb.bookChapterDao.getChapterList(slave.bookUrl)
-                                // 进度对齐三级：文字锚点（Readingo 同款思路，最准）→ 章节标题 → 比例换算
-                                var newDurIndex = -1
-                                var newDurPos = slave.durChapterPos
-                                // 一级：文字锚点——从书当前读的正文片段在主书全文中搜索落点
-                                val slaveCh = slaveChapters.getOrNull(slave.durChapterIndex)
-                                if (slaveCh != null) {
-                                    val slaveText = TextFile.getContent(slave, slaveCh)
-                                    val anchorStart = (slave.durChapterPos - 20).coerceIn(0, (slaveText.length - 60).coerceAtLeast(0))
-                                    val anchor = slaveText.substring(anchorStart, minOf(anchorStart + 60, slaveText.length))
-                                        .replace(Regex("\\s+"), "")
-                                    if (anchor.length >= 20) {
-                                        outer@ for (ch in mainChapters) {
-                                            val chText = TextFile.getContent(main, ch)
-                                            val plain = chText.replace(Regex("\\s+"), "")
-                                            val hit = plain.indexOf(anchor)
-                                            if (hit >= 0) {
-                                                newDurIndex = ch.index
-                                                // 锚点命中的段落号作为段内位置
-                                                val paraIdx = chText.split('\n')
-                                                    .indexOfFirst { it.replace(Regex("\\s+"), "").contains(anchor) }
-                                                if (paraIdx >= 0) newDurPos = paraIdx
-                                                matchedCount++
-                                                break@outer
-                                            }
-                                        }
-                                    }
-                                }
-                                // 二级：章节标题精确匹配
-                                if (newDurIndex < 0) {
-                                    val matched = mainChapters.firstOrNull { it.title == slave.durChapterTitle }
-                                    if (matched != null) {
-                                        newDurIndex = matched.index
-                                        matchedCount++
-                                    }
-                                }
-                                // 三级：比例换算
-                                if (newDurIndex < 0 && slaveChapters.isNotEmpty() && mainChapters.isNotEmpty()) {
-                                    val ratio = (slave.durChapterIndex + 1).toDouble() / (slaveChapters.size + 1)
-                                    newDurIndex = (ratio * mainChapters.size).toInt().coerceIn(0, mainChapters.size - 1)
-                                }
-                                // 进度取最深（章节号最大者），精确匹配也不回退已有进度
-                                if (newDurIndex > main.durChapterIndex) {
-                                    main.durChapterIndex = newDurIndex
-                                    main.durChapterPos = newDurPos
-                                    main.durChapterTitle = mainChapters.getOrNull(newDurIndex)?.title
-                                    main.durChapterTime = System.currentTimeMillis()
-                                }
-                                // 书签迁移：改挂主书名/作者（time 主键天然不冲突）
-                                appDb.bookmarkDao.getByBook(slave.name, slave.author).forEach { mark ->
-                                    appDb.bookmarkDao.insert(mark.copy(bookName = main.name, bookAuthor = main.author))
-                                }
-                                // 阅读时长迁移：按设备累加到主书记录（F10 热力图数据源）
-                                val allRecords = appDb.readRecordDao.all
-                                allRecords.filter { it.bookName == slave.name }.forEach { rec ->
-                                    val mainRec = allRecords.firstOrNull {
-                                        it.deviceId == rec.deviceId && it.bookName == main.name
-                                    }
-                                    appDb.readRecordDao.insert(
-                                        io.legado.app.data.entities.ReadRecord(
-                                            rec.deviceId, main.name,
-                                            (mainRec?.readTime ?: 0L) + rec.readTime,
-                                            maxOf(rec.lastRead, mainRec?.lastRead ?: 0L)
-                                        )
-                                    )
-                                }
-                                // 从书架删除从书记录并清缓存；封面文件保留（主书已沿用同路径）
-                                appDb.bookDao.delete(slave)
-                                BookHelp.clearCache(slave)
+                            val oldBookUrl = keeper.bookUrl
+                            val oldDurTitle = keeper.durChapterTitle
+                            val oldDurIndex = keeper.durChapterIndex
+                            val oldDurPos = keeper.durChapterPos
+                            // 1. 锚点：旧书当前章的正文片段（趁旧章节还在先读）
+                            var anchor = ""
+                            val oldChList = appDb.bookChapterDao.getChapterList(oldBookUrl)
+                            val oldCh = oldChList.getOrNull(oldDurIndex)
+                            if (oldCh != null) {
+                                val oldText = TextFile.getContent(keeper, oldCh)
+                                val anchorStart = (oldDurPos - 20).coerceIn(0, (oldText.length - 60).coerceAtLeast(0))
+                                anchor = oldText.substring(anchorStart, minOf(anchorStart + 60, oldText.length))
+                                    .replace(Regex("\\s+"), "")
                             }
-                            appDb.bookDao.update(main)
-                            matchedCount > 0
+                            // 2. 条目指向新文件，旧章节数据删除，按新文件重新分章
+                            keeper.bookUrl = file.bookUrl
+                            keeper.originName = file.originName
+                            keeper.lastUpdateTime = file.lastUpdateTime
+                            appDb.bookChapterDao.delete(oldBookUrl)
+                            val newChapters = TextFile.getChapterList(keeper)
+                            appDb.bookChapterDao.insert(*newChapters.toTypedArray())
+                            // 3. 进度对齐三级：文字锚点 → 章节标题 → 比例
+                            var newDurIndex = -1
+                            var newDurPos = oldDurPos
+                            if (anchor.length >= 20) {
+                                outer@ for (ch in newChapters) {
+                                    val chText = TextFile.getContent(keeper, ch)
+                                    val plain = chText.replace(Regex("\\s+"), "")
+                                    val hit = plain.indexOf(anchor)
+                                    if (hit >= 0) {
+                                        newDurIndex = ch.index
+                                        val paraIdx = chText.split('\n')
+                                            .indexOfFirst { it.replace(Regex("\\s+"), "").contains(anchor) }
+                                        if (paraIdx >= 0) newDurPos = paraIdx
+                                        break@outer
+                                    }
+                                }
+                            }
+                            if (newDurIndex < 0) {
+                                val matched = newChapters.firstOrNull { it.title == oldDurTitle }
+                                if (matched != null) newDurIndex = matched.index
+                            }
+                            if (newDurIndex < 0 && newChapters.isNotEmpty()) {
+                                val ratio = (oldDurIndex + 1).toDouble() / (oldChList.size.coerceAtLeast(1) + 1)
+                                newDurIndex = (ratio * newChapters.size).toInt().coerceIn(0, newChapters.size - 1)
+                            }
+                            keeper.durChapterIndex = newDurIndex.coerceAtLeast(0)
+                            keeper.durChapterPos = newDurPos
+                            keeper.durChapterTitle = newChapters.getOrNull(keeper.durChapterIndex)?.title
+                            keeper.durChapterTime = System.currentTimeMillis()
+                            // 4. file 条目的阅读时长累加进保留条目
+                            appDb.readRecordDao.all.filter { it.bookName == file.name }.forEach { rec ->
+                                val mainRec = appDb.readRecordDao.all.firstOrNull {
+                                    it.deviceId == rec.deviceId && it.bookName == keeper.name
+                                }
+                                appDb.readRecordDao.insert(
+                                    ReadRecord(
+                                        rec.deviceId, keeper.name,
+                                        (mainRec?.readTime ?: 0L) + rec.readTime,
+                                        maxOf(rec.lastRead, mainRec?.lastRead ?: 0L)
+                                    )
+                                )
+                            }
+                            // 5. file 条目移除（不删除原文件），清其缓存
+                            appDb.bookDao.delete(file)
+                            BookHelp.clearCache(file)
+                            appDb.bookDao.update(keeper)
+                            true
                         }
                         rescan()
                         Toast.makeText(this@SimilarBooksActivity,
-                            if (aligned) "合并完成，进度已按章节对齐"
-                            else "合并完成（章节未精确匹配，已按比例换算）", Toast.LENGTH_SHORT).show()
+                            if (aligned) "替换完成，进度已对齐到新文件对应章节"
+                            else "替换完成（章节未精确匹配，已按比例换算）", Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         Toast.makeText(this@SimilarBooksActivity,
-                            "合并失败：${e.message ?: "未知错误"}", Toast.LENGTH_SHORT).show()
+                            "替换失败：${e.message ?: "未知错误"}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -197,7 +236,7 @@ class SimilarBooksActivity : AppCompatActivity() {
             .show()
     }
 
-    /** 组列表适配器：卡片=组名+成员行（封面/文件名/章节数/进度），点击卡片进入选主书 */
+    /** 组列表适配器：卡片=组名+成员行（单选圈/封面/文件名/章节数/进度），行内选中，卡片底部浮出确认按钮 */
     private inner class GroupAdapter : RecyclerView.Adapter<GroupAdapter.Holder>() {
 
         inner class Holder(val binding: io.legado.app.databinding.ItemSimilarGroupBinding) :
@@ -215,7 +254,7 @@ class SimilarBooksActivity : AppCompatActivity() {
             val (key, list) = groups[position]
             holder.binding.tvKey.text = "《$key》（${list.size}本）"
             holder.binding.llMembers.removeAllViews()
-            val selected = mainChoiceMap[position]
+            val selected = mainChoiceMap[key.hashCode()]
             list.forEachIndexed { index, book ->
                 val member = io.legado.app.databinding.ItemSimilarMemberBinding.inflate(layoutInflater)
                 member.tvName.text = book.name
@@ -223,21 +262,13 @@ class SimilarBooksActivity : AppCompatActivity() {
                     "${book.durChapterIndex + 1}/${book.totalChapterNum}" else "未读"
                 member.tvInfo.text = "${book.totalChapterNum}章 · 进度 $progress"
                 member.ivCover.load(book, false, null, lifecycle)
-                // 卡片内单选：组内互斥，radio 状态由 mainChoiceMap 驱动
                 member.rbSelect.isChecked = selected == index
-                member.root.setOnClickListener {
-                    mainChoiceMap[position] = index
-                    notifyDataSetChanged()
-                }
+                member.root.setOnClickListener { chooseMain(key, list) }
                 holder.binding.llMembers.addView(member.root)
             }
-            // 选中后卡片底部浮出确认按钮
+            // 卡片内选中即显示确认按钮
             holder.binding.btnMerge.isVisible = selected != null
-            holder.binding.btnMerge.setOnClickListener {
-                val sel = selected ?: return@setOnClickListener
-                val main = list[sel]
-                confirmMerge(main, list.filterIndexed { i, _ -> i != sel })
-            }
+            holder.binding.btnMerge.setOnClickListener { chooseMain(key, list) }
         }
     }
 }
