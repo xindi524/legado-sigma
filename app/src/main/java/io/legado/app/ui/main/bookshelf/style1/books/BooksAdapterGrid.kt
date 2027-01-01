@@ -8,6 +8,7 @@ import io.legado.app.base.adapter.ItemViewHolder
 import io.legado.app.data.entities.Book
 import io.legado.app.databinding.ItemBookshelfGrid2Binding
 import io.legado.app.databinding.ItemBookshelfGridBinding
+import io.legado.app.help.book.bindReadStatus
 import io.legado.app.help.book.isLocal
 import io.legado.app.help.config.AppConfig
 import io.legado.app.utils.gone
@@ -54,6 +55,7 @@ class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
                                 )
 
                                 "refresh" -> upRefresh(binding, item)
+                                "status" -> upRefresh(binding, item)
                             }
                         }
                     }
@@ -76,6 +78,7 @@ class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
                                 )
 
                                 "refresh" -> upRefresh(binding, item)
+                                "status" -> upRefresh(binding, item)
                             }
                         }
                     }
@@ -88,6 +91,7 @@ class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
     private fun upRefresh(binding: ViewBinding, item: Book) {
         when (binding) {
             is ItemBookshelfGridBinding -> binding.run {
+                tvReadStatus.bindReadStatus(item)
                 if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
                     bvUnread.invisible()
                     rlLoading.visible()
@@ -102,6 +106,7 @@ class BooksAdapterGrid(context: Context, private val callBack: CallBack) :
                 }
             }
             is ItemBookshelfGrid2Binding -> binding.run {
+                tvReadStatus.bindReadStatus(item)
                 if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
                     bvUnread.invisible()
                     rlLoading.visible()
