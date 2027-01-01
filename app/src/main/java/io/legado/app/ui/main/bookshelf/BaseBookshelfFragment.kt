@@ -26,8 +26,10 @@ import io.legado.app.databinding.DialogBookshelfConfigBinding
 import io.legado.app.databinding.DialogEditTextBinding
 import io.legado.app.help.DirectLinkUpload
 import io.legado.app.help.GroupChangeNotifier
+import io.legado.app.help.book.BookStatus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.lib.dialogs.alert
+import io.legado.app.lib.dialogs.selector
 import io.legado.app.ui.about.AppLogDialog
 import io.legado.app.ui.book.cache.CacheActivity
 import io.legado.app.ui.book.group.GroupManageDialog
@@ -110,6 +112,7 @@ abstract class BaseBookshelfFragment(layoutId: Int) : VMBaseFragment<BookshelfVi
             R.id.menu_search -> startActivity<SearchActivity>()
             R.id.menu_update_toc -> activityViewModel.upToc(books, onlyUpdateRead)
             R.id.menu_bookshelf_layout -> configBookshelf()
+            R.id.menu_status_filter -> showBookStatusFilterAlert()
             R.id.menu_group_manage -> showDialogFragment<GroupManageDialog>()
             R.id.menu_add_local -> startActivity<ImportBookActivity>()
             R.id.menu_add_url -> showAddBookByUrlAlert()
@@ -205,6 +208,18 @@ abstract class BaseBookshelfFragment(layoutId: Int) : VMBaseFragment<BookshelfVi
                 }
             }
             cancelButton()
+        }
+    }
+
+    /** F8: 书架按阅读状态筛选 */
+    private fun showBookStatusFilterAlert() {
+        val current = AppConfig.bookStatusFilter
+        val items: List<CharSequence> = BookStatus.filterLabels.mapIndexed { index, label ->
+            if (BookStatus.filterFromIndex(index) == current) "✓ $label" else label
+        }
+        selector("状态筛选", items) { _, selected ->
+            AppConfig.bookStatusFilter = BookStatus.filterFromIndex(selected)
+            postEvent(EventBus.BOOK_STATUS_FILTER_CHANGED)
         }
     }
 
