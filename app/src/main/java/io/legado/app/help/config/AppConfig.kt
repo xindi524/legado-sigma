@@ -236,6 +236,13 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
             appCtx.putPrefInt(PreferKey.bookGroupStyle, value)
         }
 
+    // F8 书架状态筛选（-1=全部，0~5=未读/在读/读完/搁置/弃读/N刷）
+    var bookStatusFilter: Int
+        get() = appCtx.getPrefInt(PreferKey.bookStatusFilter, -1)
+        set(value) {
+            appCtx.putPrefInt(PreferKey.bookStatusFilter, value)
+        }
+
     var bookshelfLayout: Int
         get() = appCtx.getPrefInt(PreferKey.bookshelfLayout, 0)
         set(value) {
