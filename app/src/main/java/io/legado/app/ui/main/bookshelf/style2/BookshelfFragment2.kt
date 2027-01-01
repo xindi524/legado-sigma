@@ -22,6 +22,7 @@ import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookGroup
 import io.legado.app.databinding.FragmentBookshelf2Binding
+import io.legado.app.help.book.filterByReadStatus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.lib.theme.accentColor
 import io.legado.app.lib.theme.primaryColor
@@ -197,7 +198,9 @@ class BookshelfFragment2() : BaseBookshelfFragment(R.layout.fragment_bookshelf2)
             } else {
                 appDb.bookDao.flowByGroup(groupId)
             }
-            bookFlow.map { list ->
+            bookFlow.map { rawList ->
+                // F8: 按阅读状态筛选
+                val list = rawList.filterByReadStatus(AppConfig.bookStatusFilter)
                 //排序
                 when (AppConfig.getBookSortByGroupId(groupId)) {
                     1 -> list.sortedByDescending {
@@ -420,6 +423,9 @@ class BookshelfFragment2() : BaseBookshelfFragment(R.layout.fragment_bookshelf2)
         // F1 嵌套分组：分组变更延迟补发（防时序竞态的兜底，主通道为 GroupChangeNotifier 直调）
         observeEvent<String>(EventBus.BOOK_GROUP_CHANGED_DELAYED) {
             refreshGroupData()
+        }
+        observeEvent<String>(EventBus.BOOK_STATUS_FILTER_CHANGED) {
+            initBooksData()
         }
     }
 }
