@@ -7,6 +7,7 @@ import androidx.viewbinding.ViewBinding
 import io.legado.app.base.adapter.DiffRecyclerAdapter
 import io.legado.app.base.adapter.ItemViewHolder
 import io.legado.app.data.entities.Book
+import io.legado.app.help.book.getReadStatus
 
 abstract class BaseBooksAdapter<VB : ViewBinding>(context: Context) :
     DiffRecyclerAdapter<Book, VB>(context) {
@@ -31,6 +32,7 @@ abstract class BaseBooksAdapter<VB : ViewBinding>(context: Context) :
                     oldItem.lastCheckCount != newItem.lastCheckCount -> false
                     oldItem.getDisplayCover() != newItem.getDisplayCover() -> false
                     oldItem.getUnreadChapterNum() != newItem.getUnreadChapterNum() -> false
+                    oldItem.getReadStatus() != newItem.getReadStatus() -> false
                     else -> true
                 }
             }
@@ -61,6 +63,9 @@ abstract class BaseBooksAdapter<VB : ViewBinding>(context: Context) :
                 }
                 if (oldItem.latestChapterTime != newItem.latestChapterTime) {
                     bundle.putBoolean("lastUpdateTime", true)
+                }
+                if (oldItem.getReadStatus() != newItem.getReadStatus()) {
+                    bundle.putBoolean("status", true)
                 }
                 if (bundle.isEmpty) return null
                 return bundle
