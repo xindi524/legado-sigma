@@ -8,6 +8,7 @@ import androidx.lifecycle.Lifecycle
 import io.legado.app.base.adapter.ItemViewHolder
 import io.legado.app.data.entities.Book
 import io.legado.app.databinding.ItemBookshelfList2Binding
+import io.legado.app.help.book.bindReadStatus
 import io.legado.app.help.book.isLocal
 import io.legado.app.help.config.AppConfig
 import io.legado.app.utils.invisible
@@ -60,6 +61,7 @@ class BooksAdapterList2(
 
                         "refresh" -> upRefresh(binding, item)
                         "lastUpdateTime" -> upLastUpdateTime(binding, item)
+                        "status" -> tvReadStatus.bindReadStatus(item)
                     }
                 }
             }
@@ -67,6 +69,7 @@ class BooksAdapterList2(
     }
 
     private fun upRefresh(binding: ItemBookshelfList2Binding, item: Book) {
+        binding.tvReadStatus.bindReadStatus(item)
         if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
             binding.bvUnread.invisible()
             binding.rlLoading.visible()
