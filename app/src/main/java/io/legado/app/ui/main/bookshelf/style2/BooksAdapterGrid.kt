@@ -18,6 +18,7 @@ import io.legado.app.databinding.ItemBookshelfGrid2Binding
 import io.legado.app.databinding.ItemBookshelfGridBinding
 import io.legado.app.databinding.ItemBookshelfGridGroup2Binding
 import io.legado.app.databinding.ItemBookshelfGridGroupBinding
+import io.legado.app.help.book.bindReadStatus
 import io.legado.app.help.book.isLocal
 import io.legado.app.lib.theme.backgroundColor
 import io.legado.app.lib.theme.primaryTextColor
@@ -113,7 +114,7 @@ class BooksAdapterGrid(context: Context, callBack: CallBack) :
                                 false
                             )
 
-                            "refresh" -> upRefresh(this, item)
+                            "refresh", "status" -> upRefresh(this, item)
                         }
                     }
                 }
@@ -130,6 +131,7 @@ class BooksAdapterGrid(context: Context, callBack: CallBack) :
         }
 
         private fun upRefresh(binding: ItemBookshelfGridBinding, item: Book) {
+            binding.tvReadStatus.bindReadStatus(item)
             if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
                 binding.bvUnread.invisible()
                 binding.rlLoading.visible()
@@ -169,7 +171,7 @@ class BooksAdapterGrid(context: Context, callBack: CallBack) :
                                 false
                             )
 
-                            "refresh" -> upRefresh(this, item)
+                            "refresh", "status" -> upRefresh(this, item)
                         }
                     }
                 }
@@ -186,6 +188,7 @@ class BooksAdapterGrid(context: Context, callBack: CallBack) :
         }
 
         private fun upRefresh(binding: ItemBookshelfGrid2Binding, item: Book) {
+            binding.tvReadStatus.bindReadStatus(item)
             if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
                 binding.bvUnread.invisible()
                 binding.rlLoading.visible()
