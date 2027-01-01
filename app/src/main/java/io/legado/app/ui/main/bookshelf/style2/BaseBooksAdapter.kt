@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookGroup
+import io.legado.app.help.book.getReadStatus
 
 abstract class BaseBooksAdapter<VH : RecyclerView.ViewHolder>(
     val context: Context,
@@ -51,7 +52,8 @@ abstract class BaseBooksAdapter<VH : RecyclerView.ViewHolder>(
                             oldItem.latestChapterTitle == newItem.latestChapterTitle &&
                             oldItem.lastCheckCount == newItem.lastCheckCount &&
                             oldItem.getDisplayCover() == newItem.getDisplayCover() &&
-                            oldItem.getUnreadChapterNum() == newItem.getUnreadChapterNum()
+                            oldItem.getUnreadChapterNum() == newItem.getUnreadChapterNum() &&
+                            oldItem.getReadStatus() == newItem.getReadStatus()
                 }
 
                 oldItem is BookGroup && newItem is BookGroup -> {
@@ -89,6 +91,9 @@ abstract class BaseBooksAdapter<VH : RecyclerView.ViewHolder>(
                         || oldItem.getUnreadChapterNum() != newItem.getUnreadChapterNum()
                     ) {
                         bundle.putBoolean("refresh", true)
+                    }
+                    if (oldItem.getReadStatus() != newItem.getReadStatus()) {
+                        bundle.putBoolean("status", true)
                     }
                 }
 
