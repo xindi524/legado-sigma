@@ -53,6 +53,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/menu_status_filter"
+        android:icon="@drawable/ic_bookmark"
+        android:title="@string/book_status_filter"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/menu_bookshelf_layout"
         android:icon="@drawable/ic_view_quilt"
         android:title="@string/bookshelf_layout"
