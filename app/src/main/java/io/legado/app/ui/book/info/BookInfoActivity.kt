@@ -48,14 +48,18 @@ import io.legado.app.help.WebCacheManager
 import io.legado.app.help.book.addType
 import io.legado.app.model.localBook.LocalBook
 import io.legado.app.model.localBook.BookMetaScan
+import io.legado.app.help.book.BookStatus
+import io.legado.app.help.book.getReadStatus
 import io.legado.app.help.book.getRemoteUrl
 import io.legado.app.help.book.isAudio
+import io.legado.app.help.book.isReadStatusManual
 import io.legado.app.help.book.isImage
 import io.legado.app.help.book.isLocal
 import io.legado.app.help.book.isLocalTxt
 import io.legado.app.help.book.isVideo
 import io.legado.app.help.book.isWebFile
 import io.legado.app.help.book.removeType
+import io.legado.app.help.book.saveReadStatus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.LocalConfig
 import io.legado.app.help.webView.PooledWebView
@@ -300,6 +304,23 @@ class BookInfoActivity :
         return super.onMenuOpened(featureId, menu)
     }
 
+    /** F8: 手动设置阅读状态（或恢复自动检测） */
+    private fun showBookStatusAlert() {
+        val book = viewModel.getBook() ?: return
+        val manual = book.isReadStatusManual()
+        val current = book.getReadStatus()
+        val items: List<CharSequence> = BookStatus.settingLabels.mapIndexed { index, label ->
+            val selected = if (index == 0) !manual else manual && BookStatus.settingFromIndex(index) == current
+            if (selected) "✓ $label" else label
+        }
+        selector("阅读状态", items) { _, selected ->
+            val status = BookStatus.settingFromIndex(selected)
+            book.saveReadStatus(status, manual = status != BookStatus.STATUS_AUTO)
+            viewModel.bookData.postValue(book)
+            toastOnUi("已设为：${BookStatus.settingLabels[selected]}")
+        }
+    }
+
     /**
      * F7: 将本地 PDF 书转换为 TXT 并加入书架（原 PDF 书保留，可手动删除）
      */
@@ -489,6 +510,8 @@ class BookInfoActivity :
     override fun onCompatOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.menu_convert_txt -> convertPdfToTxt()
+
+            R.id.menu_book_status -> showBookStatusAlert()
 
             R.id.menu_meta_extract -> extractMetadata()
 
