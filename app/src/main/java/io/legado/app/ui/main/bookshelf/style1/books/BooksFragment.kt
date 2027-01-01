@@ -24,6 +24,7 @@ import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookGroup
 import io.legado.app.databinding.FragmentBooksBinding
 import io.legado.app.help.config.AppConfig
+import io.legado.app.help.book.filterByReadStatus
 import io.legado.app.lib.theme.accentColor
 import io.legado.app.lib.theme.primaryColor
 import io.legado.app.ui.book.info.BookInfoActivity
@@ -216,7 +217,9 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
     private fun upRecyclerData() {
         booksFlowJob?.cancel()
         booksFlowJob = viewLifecycleOwner.lifecycleScope.launch {
-            appDb.bookDao.flowByGroup(groupId).map { list ->
+            appDb.bookDao.flowByGroup(groupId).map { rawList ->
+                // F8: 按阅读状态筛选
+                val list = rawList.filterByReadStatus(AppConfig.bookStatusFilter)
                 //排序
                 when (bookSort) {
                     1 -> list.sortedByDescending { it.latestChapterTime }
@@ -322,6 +325,9 @@ class BooksFragment() : BaseFragment(R.layout.fragment_books),
             booksAdapter.notifyDataSetChanged()
             startLastUpdateTimeJob()
             upFastScrollerBar()
+        }
+        observeEvent<String>(EventBus.BOOK_STATUS_FILTER_CHANGED) {
+            upRecyclerData()
         }
     }
 }
