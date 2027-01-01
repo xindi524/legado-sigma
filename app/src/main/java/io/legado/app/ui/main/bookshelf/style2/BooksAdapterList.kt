@@ -9,6 +9,7 @@ import io.legado.app.data.entities.BookGroup
 import io.legado.app.databinding.ItemBookshelfList2Binding
 import io.legado.app.databinding.ItemBookshelfListBinding
 import io.legado.app.databinding.ItemBookshelfListGroupBinding
+import io.legado.app.help.book.bindReadStatus
 import io.legado.app.help.book.isLocal
 import io.legado.app.help.config.AppConfig
 import io.legado.app.utils.gone
@@ -87,7 +88,7 @@ class BooksAdapterList(context: Context, callBack: CallBack) :
                                 false
                             )
 
-                            "refresh" -> upRefresh(this, item)
+                            "refresh", "status" -> upRefresh(this, item)
                         }
                     }
                 }
@@ -104,6 +105,7 @@ class BooksAdapterList(context: Context, callBack: CallBack) :
         }
 
         private fun upRefresh(binding: ItemBookshelfListBinding, item: Book) {
+            binding.tvReadStatus.bindReadStatus(item)
             if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
                 binding.bvUnread.invisible()
                 binding.rlLoading.visible()
@@ -155,7 +157,7 @@ class BooksAdapterList(context: Context, callBack: CallBack) :
                                 false
                             )
 
-                            "refresh" -> upRefresh(this, item)
+                            "refresh", "status" -> upRefresh(this, item)
                         }
                     }
                 }
@@ -172,6 +174,7 @@ class BooksAdapterList(context: Context, callBack: CallBack) :
         }
 
         private fun upRefresh(binding: ItemBookshelfList2Binding, item: Book) {
+            binding.tvReadStatus.bindReadStatus(item)
             if (!item.isLocal && callBack.isUpdate(item.bookUrl)) {
                 binding.bvUnread.invisible()
                 binding.rlLoading.visible()
