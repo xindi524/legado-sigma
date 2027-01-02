@@ -389,8 +389,7 @@ class BookInfoActivity :
                 alert("转换完成（分段引擎 v2）") {
                     setMessage(
                         "TXT《${txtBook.name}》已生成并加入书架，封面同步自 PDF 第一页。\n\n" +
-                            "提示：当前版本书架同名书籍会互相替换，PDF 书已被 TXT 版取代；" +
-                            "PDF 原文件仍保留在书籍保存位置。"
+                            "提示：原 PDF 书仍保留在书架，PDF 原文件也保留在书籍保存位置，可按需手动删除。"
                     )
                     positiveButton("开始阅读") {
                         viewModel.upBook(txtBook)
@@ -939,38 +938,38 @@ class BookInfoActivity :
             } else {
                 lbKind.visible()
                 val source = viewModel.bookSource
-                if (source == null) {
-                    lbKind.setLabels(kinds)
-                    return@launch
-                }
                 lbKind.setLabels(
                     kinds,
                     { kind ->
                         if (kind == statusLabel) {
                             showBookStatusAlert()
                         } else {
-                            SourceCallBack.callBackBtn(
-                                this@BookInfoActivity,
-                                SourceCallBack.CLICK_BOOK_LABEL,
-                                source,
-                                book,
-                                null,
-                                result = kind
-                            ) {
-                                SearchActivity.start(this@BookInfoActivity, source, kind)
+                            source?.let { bs ->
+                                SourceCallBack.callBackBtn(
+                                    this@BookInfoActivity,
+                                    SourceCallBack.CLICK_BOOK_LABEL,
+                                    bs,
+                                    book,
+                                    null,
+                                    result = kind
+                                ) {
+                                    SearchActivity.start(this@BookInfoActivity, bs, kind)
+                                }
                             }
                         }
                     },
                     { kind ->
                         if (kind != statusLabel) {
-                            SourceCallBack.callBackBtn(
-                                this@BookInfoActivity,
-                                SourceCallBack.LONG_CLICK_BOOK_LABEL,
-                                source,
-                                book,
-                                null,
-                                result = kind
-                            )
+                            source?.let { bs ->
+                                SourceCallBack.callBackBtn(
+                                    this@BookInfoActivity,
+                                    SourceCallBack.LONG_CLICK_BOOK_LABEL,
+                                    bs,
+                                    book,
+                                    null,
+                                    result = kind
+                                )
+                            }
                         }
                         true
                     }
