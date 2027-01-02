@@ -346,7 +346,7 @@ class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFr
                     }
                 }
                 cell.addView(tv(labels[i], 12f, Color.WHITE))
-                cell.addView(tv(values[i], 19f, Color.WHITE, true).apply { topMargin = 4.dpToPx() })
+                cell.addView(tv(values[i], 19f, Color.WHITE, true, topMarginDp = 4))
                 line.addView(cell)
             }
             root.addView(line)
@@ -535,7 +535,7 @@ class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFr
                     layoutParams = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
                 }
                 cell.addView(tv(label, 11f, summary))
-                cell.addView(tv(value, 15f, accent, true).apply { topMargin = 4.dpToPx() })
+                cell.addView(tv(value, 15f, accent, true, topMarginDp = 4))
                 line.addView(cell)
             }
             grid.addView(line)
@@ -653,10 +653,10 @@ class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFr
                     layoutParams = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
                 }
                 info.addView(tv(displayName, 14f, primaryColor(), true))
-                info.addView(tv(formatDuration(readTime), 12f, accent, true).apply { topMargin = 2.dpToPx() })
+                info.addView(tv(formatDuration(readTime), 12f, accent, true, topMarginDp = 2))
                 val last = book?.let { dateFormatter.format(java.time.Instant.ofEpochMilli(it.durChapterTime).atZone(ZoneId.systemDefault()).toLocalDate()) }
                 if (last != null) {
-                    info.addView(tv("${getString(R.string.rg_last_read)} $last", 11f, summary).apply { topMargin = 2.dpToPx() })
+                    info.addView(tv("${getString(R.string.rg_last_read)} $last", 11f, summary, topMarginDp = 2))
                 }
                 top.addView(info)
                 row.addView(top)
@@ -754,19 +754,27 @@ class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFr
             card.addView(header)
         }
         if (subtitle != null) {
-            card.addView(tv(subtitle, 12f, summaryColor()).apply { topMargin = 4.dpToPx() })
+            card.addView(tv(subtitle, 12f, summaryColor(), topMarginDp = 4))
         }
         body(card)
         binding.llContent.addView(card)
     }
 
-    private fun tv(text: String, sizeSp: Float, color: Int, bold: Boolean = false): TextView =
-        TextView(requireContext()).apply {
-            this.text = text
-            textSize = sizeSp
-            setTextColor(color)
-            if (bold) paint.isFakeBoldText = true
+    private fun tv(
+        text: String,
+        sizeSp: Float,
+        color: Int,
+        bold: Boolean = false,
+        topMarginDp: Int = 0
+    ): TextView = TextView(requireContext()).apply {
+        this.text = text
+        textSize = sizeSp
+        setTextColor(color)
+        if (bold) paint.isFakeBoldText = true
+        layoutParams = LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+            topMargin = topMarginDp.dpToPx()
         }
+    }
 
     private fun roundedBg(color: Int, radiusDp: Float): GradientDrawable =
         GradientDrawable().apply {
