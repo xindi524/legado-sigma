@@ -926,7 +926,9 @@ object ReadBook : CoroutineScope by MainScope() {
                         SourceCallBack.callBackBook(SourceCallBack.SAVE_READ, bookSource, book, it, durTime.toString())
                     }
                 }
-                book.syncAutoReadStatus()
+                val atLastPage = durChapterIndex >= chapterSize - 1 &&
+                    (curTextChapter?.getNextPageLength(durChapterPos) ?: 1) < 0
+                book.syncAutoReadStatus(atLastPage)
                 book.update()
             }.onFailure {
                 AppLog.put("保存书籍阅读进度信息出错\n$it", it)
