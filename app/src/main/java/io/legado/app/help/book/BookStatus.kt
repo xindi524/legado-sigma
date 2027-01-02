@@ -91,8 +91,8 @@ fun Book.setReadStatus(status: Int, manual: Boolean = true) {
 fun Book.saveReadStatus(status: Int, manual: Boolean = true) {
     setReadStatus(status, manual)
     appDb.bookDao.update(this)
-    postEvent(EventBus.BOOKSHELF_REFRESH)
-    postEvent(EventBus.BOOK_STATUS_FILTER_CHANGED)
+    postEvent(EventBus.BOOKSHELF_REFRESH, "")
+    postEvent(EventBus.BOOK_STATUS_FILTER_CHANGED, "")
 }
 
 /** 阅读进度保存时同步自动状态（仅未手动锁定时，且状态变化才写 variable） */
