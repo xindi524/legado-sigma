@@ -19,6 +19,7 @@ import android.widget.CheckBox
 import android.widget.LinearLayout
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
@@ -309,16 +310,22 @@ class BookInfoActivity :
         val book = viewModel.getBook() ?: return
         val manual = book.isReadStatusManual()
         val current = book.getReadStatus()
-        val items: List<CharSequence> = BookStatus.settingLabels.mapIndexed { index, label ->
-            val selected = if (index == 0) !manual else manual && BookStatus.settingFromIndex(index) == current
-            if (selected) "✓ $label" else label
-        }
-        selector("阅读状态", items) { _, selected ->
-            val status = BookStatus.settingFromIndex(selected)
-            book.saveReadStatus(status, manual = status != BookStatus.STATUS_AUTO)
-            viewModel.bookData.postValue(book)
-            toastOnUi("已设为：${BookStatus.settingLabels[selected]}")
-        }
+        val checked = if (manual) {
+            BookStatus.settingLabels.indices.firstOrNull {
+                it > 0 && BookStatus.settingFromIndex(it) == current
+            } ?: 0
+        } else 0
+        AlertDialog.Builder(this)
+            .setTitle("阅读状态")
+            .setSingleChoiceItems(BookStatus.settingLabels.toTypedArray(), checked) { dialog, which ->
+                val status = BookStatus.settingFromIndex(which)
+                book.saveReadStatus(status, manual = status != BookStatus.STATUS_AUTO)
+                viewModel.bookData.postValue(book)
+                toastOnUi("已设为：${BookStatus.settingLabels[which]}")
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     /**
