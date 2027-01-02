@@ -1,1 +1,163 @@
-cGFja2FnZSBpby5sZWdhZG8uYXBwLnVpLndpZGdldAoKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db250ZXh0CmltcG9ydCBhbmRyb2lkLmdyYXBoaWNzLkNhbnZhcwppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5QYWludAppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5SZWN0RgppbXBvcnQgYW5kcm9pZC51dGlsLkF0dHJpYnV0ZVNldAppbXBvcnQgYW5kcm9pZC52aWV3Lk1vdGlvbkV2ZW50CmltcG9ydCBhbmRyb2lkLnZpZXcuVmlldwppbXBvcnQgYW5kcm9pZHguY29yZS5jb250ZW50LkNvbnRleHRDb21wYXQKaW1wb3J0IGlvLmxlZ2Fkby5hcHAuUgppbXBvcnQgaW8ubGVnYWRvLmFwcC5saWIudGhlbWUuVGhlbWVTdG9yZQppbXBvcnQgaW8ubGVnYWRvLmFwcC51dGlscy5Db2xvclV0aWxzCmltcG9ydCBpby5sZWdhZG8uYXBwLnV0aWxzLmRwVG9QeAppbXBvcnQgamF2YS50aW1lLkxvY2FsRGF0ZQppbXBvcnQga290bGluLm1hdGguY2VpbAppbXBvcnQga290bGluLm1hdGgubWluCgpkYXRhIGNsYXNzIFJlYWRIZWF0bWFwQ2VsbCgKICAgIHZhbCBkYXRlOiBMb2NhbERhdGUsCiAgICB2YWwgcmVhZFRpbWU6IExvbmcKKQoKLyoqCiAqIEYxMDogTUQzIOmjjuagvOmYheivu+eDreWKm+Wbvu+8iOaMieWRqOaOkuW4g++8jOaYn+acny/mnIjku73moIfnrb7vvIzpopzoibLmt7HmtYXot5/pmo/kuLvpopjlvLrosIPoibLvvIkKICovCmNsYXNzIFJlYWRIZWF0bWFwVmlldyBASnZtT3ZlcmxvYWRzIGNvbnN0cnVjdG9yKAogICAgY29udGV4dDogQ29udGV4dCwKICAgIGF0dHJzOiBBdHRyaWJ1dGVTZXQ/ID0gbnVsbAopIDogVmlldyhjb250ZXh0LCBhdHRycykgewoKICAgIHZhciBvbkNlbGxDbGljazogKChSZWFkSGVhdG1hcENlbGwpIC0+IFVuaXQpPyA9IG51bGwKCiAgICBwcml2YXRlIHZhbCBjZWxsUGFpbnQgPSBQYWludChQYWludC5BTlRJX0FMSUFTX0ZMQUcpCiAgICBwcml2YXRlIHZhbCBsYWJlbFBhaW50ID0gUGFpbnQoUGFpbnQuQU5USV9BTElBU19GTEFHKQogICAgcHJpdmF0ZSB2YWwgY2VsbFJlY3QgPSBSZWN0RigpCiAgICBwcml2YXRlIHZhbCBjZWxsR2FwID0gNGYuZHBUb1B4KCkKICAgIHByaXZhdGUgdmFsIG1heENlbGxTaXplID0gMTZmLmRwVG9QeCgpCiAgICBwcml2YXRlIHZhbCBjb3JuZXJSYWRpdXMgPSA0Zi5kcFRvUHgoKQogICAgcHJpdmF0ZSB2YWwgbGFiZWxXaWR0aCA9IDIwZi5kcFRvUHgoKQogICAgcHJpdmF0ZSB2YWwgbW9udGhMYWJlbEhlaWdodCA9IDE2Zi5kcFRvUHgoKQoKICAgIHByaXZhdGUgdmFyIGNlbGxzOiBMaXN0PFJlYWRIZWF0bWFwQ2VsbD4gPSBlbXB0eUxpc3QoKQogICAgcHJpdmF0ZSB2YXIgYWNjZW50Q29sb3IgPSAwCiAgICBwcml2YXRlIHZhciBzdXJmYWNlQ29sb3IgPSAwCiAgICBwcml2YXRlIHZhciBlbXB0eUNlbGxDb2xvciA9IDAKICAgIHByaXZhdGUgdmFyIGxhYmVsQ29sb3IgPSAwCgogICAgcHJpdmF0ZSB2YXIgb3JpZ2luWCA9IDBmCiAgICBwcml2YXRlIHZhciBvcmlnaW5ZID0gMGYKICAgIHByaXZhdGUgdmFyIGNlbGxTaXplID0gMGYKCiAgICBmdW4gc3VibWl0KGVudHJpZXM6IExpc3Q8UmVhZEhlYXRtYXBDZWxsPikgewogICAgICAgIGNlbGxzID0gZW50cmllcwogICAgICAgIGFjY2VudENvbG9yID0gVGhlbWVTdG9yZS5hY2NlbnRDb2xvcihjb250ZXh0KQogICAgICAgIHN1cmZhY2VDb2xvciA9IENvbnRleHRDb21wYXQuZ2V0Q29sb3IoY29udGV4dCwgUi5jb2xvci5iYWNrZ3JvdW5kX2NhcmQpCiAgICAgICAgZW1wdHlDZWxsQ29sb3IgPSBDb2xvclV0aWxzLmJsZW5kQ29sb3JzKHN1cmZhY2VDb2xvciwgYWNjZW50Q29sb3IsIDAuMDhmKQogICAgICAgIGxhYmVsQ29sb3IgPSBDb250ZXh0Q29tcGF0LmdldENvbG9yKGNvbnRleHQsIFIuY29sb3IudHZfdGV4dF9zdW1tYXJ5KQogICAgICAgIHJlcXVlc3RMYXlvdXQoKQogICAgICAgIGludmFsaWRhdGUoKQogICAgfQoKICAgIC8qKiDlm77kvosgNCDmoaPpopzoibLvvIznlLEgRnJhZ21lbnQg5ZCM5q2l57uZ5Zu+5L6L5pa55Z2XICovCiAgICBmdW4gbGVnZW5kQ29sb3JzKCk6IExpc3Q8SW50PiA9IGxpc3RPZigwLjI2ZiwgMC40NmYsIDAuNjhmLCAwLjkyZikubWFwIHsKICAgICAgICBDb2xvclV0aWxzLmJsZW5kQ29sb3JzKHN1cmZhY2VDb2xvciwgYWNjZW50Q29sb3IsIGl0KQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvbk1lYXN1cmUod2lkdGhNZWFzdXJlU3BlYzogSW50LCBoZWlnaHRNZWFzdXJlU3BlYzogSW50KSB7CiAgICAgICAgdmFsIHdpZHRoID0gTWVhc3VyZVNwZWMuZ2V0U2l6ZSh3aWR0aE1lYXN1cmVTcGVjKQogICAgICAgIHZhbCBjb2x1bW5zID0gY2VpbChjZWxscy5zaXplIC8gN2YpLnRvSW50KCkuY29lcmNlQXRMZWFzdCgxKQogICAgICAgIHZhbCBhdmFpbFdpZHRoID0gKHdpZHRoIC0gcGFkZGluZ0xlZnQgLSBwYWRkaW5nUmlnaHQgLSBsYWJlbFdpZHRoKS50b0Zsb2F0KCkuY29lcmNlQXRMZWFzdCgwZikKICAgICAgICBjZWxsU2l6ZSA9IG1pbigKICAgICAgICAgICAgKGF2YWlsV2lkdGggLSBjZWxsR2FwICogKGNvbHVtbnMgLSAxKSkgLyBjb2x1bW5zLAogICAgICAgICAgICBtYXhDZWxsU2l6ZQogICAgICAgICkuY29lcmNlQXRMZWFzdCg2Zi5kcFRvUHgoKSkKICAgICAgICB2YWwgZGVzaXJlZEhlaWdodCA9IHBhZGRpbmdUb3AgKyBwYWRkaW5nQm90dG9tICsgbW9udGhMYWJlbEhlaWdodCArIGNlbGxTaXplICogNyArIGNlbGxHYXAgKiA2CiAgICAgICAgc2V0TWVhc3VyZWREaW1lbnNpb24od2lkdGgsIGRlc2lyZWRIZWlnaHQudG9JbnQoKSkKICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25EcmF3KGNhbnZhczogQ2FudmFzKSB7CiAgICAgICAgc3VwZXIub25EcmF3KGNhbnZhcykKICAgICAgICBpZiAoY2VsbHMuaXNFbXB0eSgpKSByZXR1cm4KICAgICAgICB2YWwgY29sdW1ucyA9IGNlaWwoY2VsbHMuc2l6ZSAvIDdmKS50b0ludCgpLmNvZXJjZUF0TGVhc3QoMSkKICAgICAgICB2YWwgYXZhaWxXaWR0aCA9ICh3aWR0aCAtIHBhZGRpbmdMZWZ0IC0gcGFkZGluZ1JpZ2h0IC0gbGFiZWxXaWR0aCkudG9GbG9hdCgpCiAgICAgICAgdmFsIGNvbnRlbnRXaWR0aCA9IGNlbGxTaXplICogY29sdW1ucyArIGNlbGxHYXAgKiAoY29sdW1ucyAtIDEpCiAgICAgICAgb3JpZ2luWCA9IHBhZGRpbmdMZWZ0ICsgbGFiZWxXaWR0aCArIChhdmFpbFdpZHRoIC0gY29udGVudFdpZHRoKSAvIDJmCiAgICAgICAgb3JpZ2luWSA9IHBhZGRpbmdUb3AgKyBtb250aExhYmVsSGVpZ2h0CgogICAgICAgIGxhYmVsUGFpbnQuY29sb3IgPSBsYWJlbENvbG9yCiAgICAgICAgbGFiZWxQYWludC50ZXh0U2l6ZSA9IDlmLmRwVG9QeCgpCiAgICAgICAgbGFiZWxQYWludC50ZXh0QWxpZ24gPSBQYWludC5BbGlnbi5SSUdIVAogICAgICAgIHZhbCB3ZWVrZGF5cyA9IGFycmF5T2YoIiIsICLkuIAiLCAiIiwgIuS4iSIsICIiLCAi5LqUIiwgIiIpCiAgICAgICAgd2Vla2RheXMuZm9yRWFjaEluZGV4ZWQgeyByb3csIGxhYmVsIC0+CiAgICAgICAgICAgIGlmIChsYWJlbC5pc0VtcHR5KCkpIHJldHVybkBmb3JFYWNoSW5kZXhlZAogICAgICAgICAgICBjYW52YXMuZHJhd1RleHQobGFiZWwsIG9yaWdpblggLSA2Zi5kcFRvUHgoKSwKICAgICAgICAgICAgICAgIG9yaWdpblkgKyByb3cgKiAoY2VsbFNpemUgKyBjZWxsR2FwKSArIGNlbGxTaXplIC8gMiArIDMuNWYuZHBUb1B4KCksIGxhYmVsUGFpbnQpCiAgICAgICAgfQoKICAgICAgICBsYWJlbFBhaW50LnRleHRBbGlnbiA9IFBhaW50LkFsaWduLkxFRlQKICAgICAgICB2YXIgbGFzdE1vbnRoID0gLTEKICAgICAgICBmb3IgKGNvbCBpbiAwIHVudGlsIGNvbHVtbnMpIHsKICAgICAgICAgICAgdmFsIGZpcnN0Q2VsbCA9IGNlbGxzLmdldE9yTnVsbChjb2wgKiA3KSA/OiBicmVhawogICAgICAgICAgICB2YWwgbW9udGggPSBmaXJzdENlbGwuZGF0ZS5tb250aFZhbHVlCiAgICAgICAgICAgIGlmIChtb250aCAhPSBsYXN0TW9udGgpIHsKICAgICAgICAgICAgICAgIHZhbCB0ZXh0ID0gaWYgKGZpcnN0Q2VsbC5kYXRlLm1vbnRoVmFsdWUgPT0gMSAmJiBjb2wgPT0gMCkgewogICAgICAgICAgICAgICAgICAgICIke2ZpcnN0Q2VsbC5kYXRlLnllYXJ9IgogICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICAiJHttb250aH3mnIgiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBjYW52YXMuZHJhd1RleHQodGV4dCwgb3JpZ2luWCArIGNvbCAqIChjZWxsU2l6ZSArIGNlbGxHYXApLAogICAgICAgICAgICAgICAgICAgIHBhZGRpbmdUb3AgKyBtb250aExhYmVsSGVpZ2h0IC0gNGYuZHBUb1B4KCksIGxhYmVsUGFpbnQpCiAgICAgICAgICAgICAgICBsYXN0TW9udGggPSBtb250aAogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICB2YWwgbWF4UmVhZFRpbWUgPSBjZWxscy5tYXhPZk9yTnVsbCB7IGl0LnJlYWRUaW1lIH0/LmNvZXJjZUF0TGVhc3QoMUwpID86IDFMCiAgICAgICAgY2VsbHMuZm9yRWFjaEluZGV4ZWQgeyBpbmRleCwgY2VsbCAtPgogICAgICAgICAgICB2YWwgY29sdW1uID0gaW5kZXggLyA3CiAgICAgICAgICAgIHZhbCByb3cgPSBpbmRleCAlIDcKICAgICAgICAgICAgdmFsIGxlZnQgPSBvcmlnaW5YICsgY29sdW1uICogKGNlbGxTaXplICsgY2VsbEdhcCkKICAgICAgICAgICAgdmFsIHRvcCA9IG9yaWdpblkgKyByb3cgKiAoY2VsbFNpemUgKyBjZWxsR2FwKQogICAgICAgICAgICBjZWxsUmVjdC5zZXQobGVmdCwgdG9wLCBsZWZ0ICsgY2VsbFNpemUsIHRvcCArIGNlbGxTaXplKQogICAgICAgICAgICBjZWxsUGFpbnQuY29sb3IgPSByZXNvbHZlQ2VsbENvbG9yKGNlbGwucmVhZFRpbWUsIG1heFJlYWRUaW1lKQogICAgICAgICAgICBjYW52YXMuZHJhd1JvdW5kUmVjdChjZWxsUmVjdCwgY29ybmVyUmFkaXVzLCBjb3JuZXJSYWRpdXMsIGNlbGxQYWludCkKICAgICAgICB9CiAgICB9CgogICAgb3ZlcnJpZGUgZnVuIG9uVG91Y2hFdmVudChldmVudDogTW90aW9uRXZlbnQpOiBCb29sZWFuIHsKICAgICAgICBpZiAoZXZlbnQuYWN0aW9uID09IE1vdGlvbkV2ZW50LkFDVElPTl9VUCAmJiBjZWxscy5pc05vdEVtcHR5KCkgJiYgY2VsbFNpemUgPiAwZikgewogICAgICAgICAgICB2YWwgY29sdW1uID0gKChldmVudC54IC0gb3JpZ2luWCkgLyAoY2VsbFNpemUgKyBjZWxsR2FwKSkudG9JbnQoKQogICAgICAgICAgICB2YWwgcm93ID0gKChldmVudC55IC0gb3JpZ2luWSkgLyAoY2VsbFNpemUgKyBjZWxsR2FwKSkudG9JbnQoKQogICAgICAgICAgICBpZiAocm93IGluIDAuLjYgJiYgY29sdW1uID49IDApIHsKICAgICAgICAgICAgICAgIHZhbCBpbmRleCA9IGNvbHVtbiAqIDcgKyByb3cKICAgICAgICAgICAgICAgIGNlbGxzLmdldE9yTnVsbChpbmRleCk/LmxldCB7IGNlbGwgLT4KICAgICAgICAgICAgICAgICAgICB2YWwgbGVmdCA9IG9yaWdpblggKyBjb2x1bW4gKiAoY2VsbFNpemUgKyBjZWxsR2FwKQogICAgICAgICAgICAgICAgICAgIHZhbCB0b3AgPSBvcmlnaW5ZICsgcm93ICogKGNlbGxTaXplICsgY2VsbEdhcCkKICAgICAgICAgICAgICAgICAgICBpZiAoZXZlbnQueCBpbiBsZWZ0Li4obGVmdCArIGNlbGxTaXplKSAmJiBldmVudC55IGluIHRvcC4uKHRvcCArIGNlbGxTaXplKSkgewogICAgICAgICAgICAgICAgICAgICAgICBvbkNlbGxDbGljaz8uaW52b2tlKGNlbGwpCiAgICAgICAgICAgICAgICAgICAgICAgIHBlcmZvcm1DbGljaygpCiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHJldHVybiBzdXBlci5vblRvdWNoRXZlbnQoZXZlbnQpCiAgICB9CgogICAgLyoqIOS4juWbvuS+i+WFseeUqOWQjOS4gOaho+S9jeeul+azlSAqLwogICAgZnVuIGxldmVsT2YocmVhZFRpbWU6IExvbmcsIG1heFJlYWRUaW1lOiBMb25nKTogSW50IHsKICAgICAgICBpZiAocmVhZFRpbWUgPD0gMEwpIHJldHVybiAwCiAgICAgICAgdmFsIHJhdGlvID0gKHJlYWRUaW1lLnRvRmxvYXQoKSAvIG1heFJlYWRUaW1lLnRvRmxvYXQoKSkuY29lcmNlSW4oMGYsIDFmKQogICAgICAgIHJldHVybiB3aGVuIHsKICAgICAgICAgICAgcmF0aW8gPj0gMC44MGYgLT4gNAogICAgICAgICAgICByYXRpbyA+PSAwLjU1ZiAtPiAzCiAgICAgICAgICAgIHJhdGlvID49IDAuMzBmIC0+IDIKICAgICAgICAgICAgZWxzZSAtPiAxCiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJlc29sdmVDZWxsQ29sb3IocmVhZFRpbWU6IExvbmcsIG1heFJlYWRUaW1lOiBMb25nKTogSW50IHsKICAgICAgICB2YWwgbGV2ZWwgPSBsZXZlbE9mKHJlYWRUaW1lLCBtYXhSZWFkVGltZSkKICAgICAgICByZXR1cm4gaWYgKGxldmVsID09IDApIGVtcHR5Q2VsbENvbG9yIGVsc2UgbGVnZW5kQ29sb3JzKClbbGV2ZWwgLSAxXQogICAgfQp9Cg==
+package io.legado.app.ui.widget
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.View
+import androidx.core.content.ContextCompat
+import io.legado.app.R
+import io.legado.app.lib.theme.ThemeStore
+import io.legado.app.utils.ColorUtils
+import io.legado.app.utils.dpToPx
+import java.time.LocalDate
+import kotlin.math.ceil
+import kotlin.math.min
+
+data class ReadHeatmapCell(
+    val date: LocalDate,
+    val readTime: Long
+)
+
+/**
+ * F10: MD3 风格阅读热力图（按周排布，星期/月份标签，颜色深浅跟随主题强调色）
+ */
+class ReadHeatmapView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null
+) : View(context, attrs) {
+
+    var onCellClick: ((ReadHeatmapCell) -> Unit)? = null
+
+    private val cellPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val cellRect = RectF()
+    private val cellGap = 4f.dpToPx()
+    private val maxCellSize = 16f.dpToPx()
+    private val cornerRadius = 4f.dpToPx()
+    private val labelWidth = 20f.dpToPx()
+    private val monthLabelHeight = 16f.dpToPx()
+
+    private var cells: List<ReadHeatmapCell> = emptyList()
+    private var accentColor = 0
+    private var surfaceColor = 0
+    private var emptyCellColor = 0
+    private var labelColor = 0
+
+    private var originX = 0f
+    private var originY = 0f
+    private var cellSize = 0f
+
+    fun submit(entries: List<ReadHeatmapCell>) {
+        cells = entries
+        accentColor = ThemeStore.accentColor(context)
+        surfaceColor = ContextCompat.getColor(context, R.color.background_card)
+        emptyCellColor = ColorUtils.blendColors(surfaceColor, accentColor, 0.08f)
+        labelColor = ContextCompat.getColor(context, R.color.tv_text_summary)
+        requestLayout()
+        invalidate()
+    }
+
+    /** 图例 4 档颜色，由 Fragment 同步给图例方块 */
+    fun legendColors(): List<Int> = listOf(0.26f, 0.46f, 0.68f, 0.92f).map {
+        ColorUtils.blendColors(surfaceColor, accentColor, it)
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.getSize(widthMeasureSpec)
+        val columns = ceil(cells.size / 7f).toInt().coerceAtLeast(1)
+        val availWidth = (width - paddingLeft - paddingRight - labelWidth).toFloat().coerceAtLeast(0f)
+        cellSize = min(
+            (availWidth - cellGap * (columns - 1)) / columns,
+            maxCellSize
+        ).coerceAtLeast(6f.dpToPx())
+        val desiredHeight = paddingTop + paddingBottom + monthLabelHeight + cellSize * 7 + cellGap * 6
+        setMeasuredDimension(width, desiredHeight.toInt())
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (cells.isEmpty()) return
+        val columns = ceil(cells.size / 7f).toInt().coerceAtLeast(1)
+        val availWidth = (width - paddingLeft - paddingRight - labelWidth).toFloat()
+        val contentWidth = cellSize * columns + cellGap * (columns - 1)
+        originX = paddingLeft + labelWidth + (availWidth - contentWidth) / 2f
+        originY = paddingTop + monthLabelHeight
+
+        labelPaint.color = labelColor
+        labelPaint.textSize = 9f.dpToPx()
+        labelPaint.textAlign = Paint.Align.RIGHT
+        val weekdays = arrayOf("", "一", "", "三", "", "五", "")
+        weekdays.forEachIndexed { row, label ->
+            if (label.isEmpty()) return@forEachIndexed
+            canvas.drawText(label, originX - 6f.dpToPx(),
+                originY + row * (cellSize + cellGap) + cellSize / 2 + 3.5f.dpToPx(), labelPaint)
+        }
+
+        labelPaint.textAlign = Paint.Align.LEFT
+        var lastMonth = -1
+        for (col in 0 until columns) {
+            val firstCell = cells.getOrNull(col * 7) ?: break
+            val month = firstCell.date.monthValue
+            if (month != lastMonth) {
+                val text = if (firstCell.date.monthValue == 1 && col == 0) {
+                    "${firstCell.date.year}"
+                } else {
+                    "${month}月"
+                }
+                canvas.drawText(text, originX + col * (cellSize + cellGap),
+                    paddingTop + monthLabelHeight - 4f.dpToPx(), labelPaint)
+                lastMonth = month
+            }
+        }
+
+        val maxReadTime = cells.maxOfOrNull { it.readTime }?.coerceAtLeast(1L) ?: 1L
+        cells.forEachIndexed { index, cell ->
+            val column = index / 7
+            val row = index % 7
+            val left = originX + column * (cellSize + cellGap)
+            val top = originY + row * (cellSize + cellGap)
+            cellRect.set(left, top, left + cellSize, top + cellSize)
+            cellPaint.color = resolveCellColor(cell.readTime, maxReadTime)
+            canvas.drawRoundRect(cellRect, cornerRadius, cornerRadius, cellPaint)
+        }
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (event.action == MotionEvent.ACTION_UP && cells.isNotEmpty() && cellSize > 0f) {
+            val column = ((event.x - originX) / (cellSize + cellGap)).toInt()
+            val row = ((event.y - originY) / (cellSize + cellGap)).toInt()
+            if (row in 0..6 && column >= 0) {
+                val index = column * 7 + row
+                cells.getOrNull(index)?.let { cell ->
+                    val left = originX + column * (cellSize + cellGap)
+                    val top = originY + row * (cellSize + cellGap)
+                    if (event.x in left..(left + cellSize) && event.y in top..(top + cellSize)) {
+                        onCellClick?.invoke(cell)
+                        performClick()
+                    }
+                }
+            }
+        }
+        return super.onTouchEvent(event)
+    }
+
+    /** 与图例共用同一档位算法 */
+    fun levelOf(readTime: Long, maxReadTime: Long): Int {
+        if (readTime <= 0L) return 0
+        val ratio = (readTime.toFloat() / maxReadTime.toFloat()).coerceIn(0f, 1f)
+        return when {
+            ratio >= 0.80f -> 4
+            ratio >= 0.55f -> 3
+            ratio >= 0.30f -> 2
+            else -> 1
+        }
+    }
+
+    private fun resolveCellColor(readTime: Long, maxReadTime: Long): Int {
+        val level = levelOf(readTime, maxReadTime)
+        return if (level == 0) emptyCellColor else legendColors()[level - 1]
+    }
+}

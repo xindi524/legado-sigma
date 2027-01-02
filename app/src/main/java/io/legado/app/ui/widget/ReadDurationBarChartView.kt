@@ -1,1 +1,131 @@
-cGFja2FnZSBpby5sZWdhZG8uYXBwLnVpLndpZGdldAoKaW1wb3J0IGFuZHJvaWQuY29udGVudC5Db250ZXh0CmltcG9ydCBhbmRyb2lkLmdyYXBoaWNzLkNhbnZhcwppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5QYWludAppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5SZWN0RgppbXBvcnQgYW5kcm9pZC51dGlsLkF0dHJpYnV0ZVNldAppbXBvcnQgYW5kcm9pZC52aWV3Lk1vdGlvbkV2ZW50CmltcG9ydCBhbmRyb2lkLnZpZXcuVmlldwppbXBvcnQgYW5kcm9pZHguY29yZS5jb250ZW50LkNvbnRleHRDb21wYXQKaW1wb3J0IGlvLmxlZ2Fkby5hcHAuUgppbXBvcnQgaW8ubGVnYWRvLmFwcC5saWIudGhlbWUuVGhlbWVTdG9yZQppbXBvcnQgaW8ubGVnYWRvLmFwcC51dGlscy5Db2xvclV0aWxzCmltcG9ydCBpby5sZWdhZG8uYXBwLnV0aWxzLmRwVG9QeAppbXBvcnQga290bGluLm1hdGgubWluCgovKioKICogRjEwOiBNRDMg6ZiF6K+75pe26ZW/5YiG5biD5p+x54q25Zu+77yI5oyJ5ZGo5pyf5bGV56S65pelL+aciOafse+8jOS4u+mimOiJsuWchuinkuafsSArIOWPluaVtOWIu+W6pu+8iQogKi8KY2xhc3MgUmVhZER1cmF0aW9uQmFyQ2hhcnRWaWV3IEBKdm1PdmVybG9hZHMgY29uc3RydWN0b3IoCiAgICBjb250ZXh0OiBDb250ZXh0LAogICAgYXR0cnM6IEF0dHJpYnV0ZVNldD8gPSBudWxsCikgOiBWaWV3KGNvbnRleHQsIGF0dHJzKSB7CgogICAgdmFyIG9uQmFyQ2xpY2s6ICgoSW50LCBMb25nKSAtPiBVbml0KT8gPSBudWxsCgogICAgcHJpdmF0ZSB2YWwgYmFyUGFpbnQgPSBQYWludChQYWludC5BTlRJX0FMSUFTX0ZMQUcpCiAgICBwcml2YXRlIHZhbCB0ZXh0UGFpbnQgPSBQYWludChQYWludC5BTlRJX0FMSUFTX0ZMQUcpCiAgICBwcml2YXRlIHZhbCBiYXJSZWN0ID0gUmVjdEYoKQoKICAgIHByaXZhdGUgdmFsIHlBeGlzV2lkdGggPSAzNGYuZHBUb1B4KCkKICAgIHByaXZhdGUgdmFsIHlBeGlzR2FwID0gNmYuZHBUb1B4KCkKICAgIHByaXZhdGUgdmFsIGxhYmVsSGVpZ2h0ID0gMjBmLmRwVG9QeCgpCiAgICBwcml2YXRlIHZhbCBtYXhCYXJXaWR0aCA9IDE2Zi5kcFRvUHgoKQogICAgcHJpdmF0ZSB2YWwgdG9wUmFkaXVzID0gNGYuZHBUb1B4KCkKCiAgICBwcml2YXRlIHZhciBlbnRyaWVzOiBMaXN0PFBhaXI8U3RyaW5nLCBMb25nPj4gPSBlbXB0eUxpc3QoKQogICAgcHJpdmF0ZSB2YXIgYWNjZW50Q29sb3IgPSAwCiAgICBwcml2YXRlIHZhciBzdXJmYWNlQ29sb3IgPSAwCiAgICBwcml2YXRlIHZhciBlbXB0eUJhckNvbG9yID0gMAogICAgcHJpdmF0ZSB2YXIgdGV4dENvbG9yID0gMAogICAgcHJpdmF0ZSB2YXIgbWF4VmFsdWUgPSAxTAogICAgcHJpdmF0ZSB2YXIgY2hhcnRMZWZ0ID0gMGYKICAgIHByaXZhdGUgdmFyIGNoYXJ0VG9wID0gMGYKICAgIHByaXZhdGUgdmFyIGNoYXJ0SGVpZ2h0ID0gMGYKICAgIHByaXZhdGUgdmFyIHNsb3RXaWR0aCA9IDBmCgogICAgZnVuIHN1Ym1pdChkYXRhOiBMaXN0PFBhaXI8U3RyaW5nLCBMb25nPj4pIHsKICAgICAgICBlbnRyaWVzID0gZGF0YQogICAgICAgIGFjY2VudENvbG9yID0gVGhlbWVTdG9yZS5hY2NlbnRDb2xvcihjb250ZXh0KQogICAgICAgIHN1cmZhY2VDb2xvciA9IENvbnRleHRDb21wYXQuZ2V0Q29sb3IoY29udGV4dCwgUi5jb2xvci5iYWNrZ3JvdW5kX2NhcmQpCiAgICAgICAgZW1wdHlCYXJDb2xvciA9IENvbG9yVXRpbHMuYmxlbmRDb2xvcnMoc3VyZmFjZUNvbG9yLCBhY2NlbnRDb2xvciwgMC4xNGYpCiAgICAgICAgdGV4dENvbG9yID0gQ29udGV4dENvbXBhdC5nZXRDb2xvcihjb250ZXh0LCBSLmNvbG9yLnR2X3RleHRfc3VtbWFyeSkKICAgICAgICBtYXhWYWx1ZSA9IHJvdW5kZWRNYXgoZGF0YS5tYXhPZk9yTnVsbCB7IGl0LnNlY29uZCB9Py5jb2VyY2VBdExlYXN0KDFMKSA/OiAxTCkKICAgICAgICByZXF1ZXN0TGF5b3V0KCkKICAgICAgICBpbnZhbGlkYXRlKCkKICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25NZWFzdXJlKHdpZHRoTWVhc3VyZVNwZWM6IEludCwgaGVpZ2h0TWVhc3VyZVNwZWM6IEludCkgewogICAgICAgIHZhbCB3aWR0aCA9IE1lYXN1cmVTcGVjLmdldFNpemUod2lkdGhNZWFzdXJlU3BlYykKICAgICAgICB2YWwgaGVpZ2h0ID0gTWVhc3VyZVNwZWMuZ2V0U2l6ZShoZWlnaHRNZWFzdXJlU3BlYykKICAgICAgICBzZXRNZWFzdXJlZERpbWVuc2lvbih3aWR0aCwgaGVpZ2h0KQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvbkRyYXcoY2FudmFzOiBDYW52YXMpIHsKICAgICAgICBzdXBlci5vbkRyYXcoY2FudmFzKQogICAgICAgIGlmIChlbnRyaWVzLmlzRW1wdHkoKSkgcmV0dXJuCiAgICAgICAgY2hhcnRMZWZ0ID0gcGFkZGluZ0xlZnQgKyB5QXhpc1dpZHRoICsgeUF4aXNHYXAKICAgICAgICBjaGFydFRvcCA9IHBhZGRpbmdUb3AudG9GbG9hdCgpCiAgICAgICAgY2hhcnRIZWlnaHQgPSAoaGVpZ2h0IC0gcGFkZGluZ1RvcCAtIHBhZGRpbmdCb3R0b20gLSBsYWJlbEhlaWdodCkuY29lcmNlQXRMZWFzdCgxZikKICAgICAgICB2YWwgY2hhcnRXaWR0aCA9ICh3aWR0aCAtIHBhZGRpbmdSaWdodCAtIGNoYXJ0TGVmdCkuY29lcmNlQXRMZWFzdCgxZikKCiAgICAgICAgdGV4dFBhaW50LmNvbG9yID0gdGV4dENvbG9yCiAgICAgICAgdGV4dFBhaW50LnRleHRTaXplID0gOWYuZHBUb1B4KCkKICAgICAgICB0ZXh0UGFpbnQudGV4dEFsaWduID0gUGFpbnQuQWxpZ24uUklHSFQKICAgICAgICBjYW52YXMuZHJhd1RleHQoZm9ybWF0QXhpcyhtYXhWYWx1ZSksIGNoYXJ0TGVmdCAtIHlBeGlzR2FwLCBjaGFydFRvcCArIDlmLmRwVG9QeCgpLCB0ZXh0UGFpbnQpCiAgICAgICAgY2FudmFzLmRyYXdUZXh0KCIwIiwgY2hhcnRMZWZ0IC0geUF4aXNHYXAsIGNoYXJ0VG9wICsgY2hhcnRIZWlnaHQsIHRleHRQYWludCkKCiAgICAgICAgc2xvdFdpZHRoID0gY2hhcnRXaWR0aCAvIGVudHJpZXMuc2l6ZQogICAgICAgIHZhbCBiYXJXaWR0aCA9IG1pbihtYXhCYXJXaWR0aCwgc2xvdFdpZHRoICogaWYgKGVudHJpZXMuc2l6ZSA+IDIwKSAwLjhmIGVsc2UgMC42ZikKCiAgICAgICAgZW50cmllcy5mb3JFYWNoSW5kZXhlZCB7IGluZGV4LCAobGFiZWwsIHZhbHVlKSAtPgogICAgICAgICAgICB2YWwgY2VudGVyWCA9IGNoYXJ0TGVmdCArIHNsb3RXaWR0aCAqIChpbmRleCArIDAuNWYpCiAgICAgICAgICAgIHZhbCByYXRpbyA9ICh2YWx1ZS50b0Zsb2F0KCkgLyBtYXhWYWx1ZS50b0Zsb2F0KCkpLmNvZXJjZUluKDBmLCAxZikKICAgICAgICAgICAgdmFsIGJhckhlaWdodCA9IGlmICh2YWx1ZSA+IDApIChjaGFydEhlaWdodCAqIHJhdGlvKS5jb2VyY2VBdExlYXN0KDNmLmRwVG9QeCgpKSBlbHNlIDBmCiAgICAgICAgICAgIGlmIChiYXJIZWlnaHQgPiAwZikgewogICAgICAgICAgICAgICAgYmFyUmVjdC5zZXQoY2VudGVyWCAtIGJhcldpZHRoIC8gMiwgY2hhcnRUb3AgKyBjaGFydEhlaWdodCAtIGJhckhlaWdodCwKICAgICAgICAgICAgICAgICAgICBjZW50ZXJYICsgYmFyV2lkdGggLyAyLCBjaGFydFRvcCArIGNoYXJ0SGVpZ2h0KQogICAgICAgICAgICAgICAgYmFyUGFpbnQuY29sb3IgPSBhY2NlbnRDb2xvcgogICAgICAgICAgICAgICAgY2FudmFzLmRyYXdSb3VuZFJlY3QoYmFyUmVjdCwgdG9wUmFkaXVzLCB0b3BSYWRpdXMsIGJhclBhaW50KQogICAgICAgICAgICAgICAgLy8g55uW5bmz5bqV6YOo5ZyG6KeS77yM5Y+q5L+d55WZ6aG26YOo5ZyG6KeS77yITUQzIOaViOaenO+8iQogICAgICAgICAgICAgICAgYmFyUmVjdC5zZXQoY2VudGVyWCAtIGJhcldpZHRoIC8gMiwgY2hhcnRUb3AgKyBjaGFydEhlaWdodCAtIHRvcFJhZGl1cywKICAgICAgICAgICAgICAgICAgICBjZW50ZXJYICsgYmFyV2lkdGggLyAyLCBjaGFydFRvcCArIGNoYXJ0SGVpZ2h0KQogICAgICAgICAgICAgICAgY2FudmFzLmRyYXdSZWN0KGJhclJlY3QsIGJhclBhaW50KQogICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgYmFyUmVjdC5zZXQoY2VudGVyWCAtIGJhcldpZHRoIC8gMiwgY2hhcnRUb3AgKyBjaGFydEhlaWdodCAtIDJmLmRwVG9QeCgpLAogICAgICAgICAgICAgICAgICAgIGNlbnRlclggKyBiYXJXaWR0aCAvIDIsIGNoYXJ0VG9wICsgY2hhcnRIZWlnaHQpCiAgICAgICAgICAgICAgICBiYXJQYWludC5jb2xvciA9IGVtcHR5QmFyQ29sb3IKICAgICAgICAgICAgICAgIGNhbnZhcy5kcmF3Um91bmRSZWN0KGJhclJlY3QsIDFmLmRwVG9QeCgpLCAxZi5kcFRvUHgoKSwgYmFyUGFpbnQpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKGxhYmVsLmlzTm90RW1wdHkoKSkgewogICAgICAgICAgICAgICAgdGV4dFBhaW50LnRleHRBbGlnbiA9IFBhaW50LkFsaWduLkNFTlRFUgogICAgICAgICAgICAgICAgY2FudmFzLmRyYXdUZXh0KGxhYmVsLCBjZW50ZXJYLCBjaGFydFRvcCArIGNoYXJ0SGVpZ2h0ICsgMTRmLmRwVG9QeCgpLCB0ZXh0UGFpbnQpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgb3ZlcnJpZGUgZnVuIG9uVG91Y2hFdmVudChldmVudDogTW90aW9uRXZlbnQpOiBCb29sZWFuIHsKICAgICAgICBpZiAoZXZlbnQuYWN0aW9uID09IE1vdGlvbkV2ZW50LkFDVElPTl9VUCAmJiBlbnRyaWVzLmlzTm90RW1wdHkoKSAmJiBzbG90V2lkdGggPiAwZikgewogICAgICAgICAgICB2YWwgaW5kZXggPSAoKGV2ZW50LnggLSBjaGFydExlZnQpIC8gc2xvdFdpZHRoKS50b0ludCgpCiAgICAgICAgICAgIGVudHJpZXMuZ2V0T3JOdWxsKGluZGV4KT8ubGV0IHsgKF8sIHZhbHVlKSAtPgogICAgICAgICAgICAgICAgb25CYXJDbGljaz8uaW52b2tlKGluZGV4LCB2YWx1ZSkKICAgICAgICAgICAgICAgIHBlcmZvcm1DbGljaygpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuIHN1cGVyLm9uVG91Y2hFdmVudChldmVudCkKICAgIH0KCiAgICBwcml2YXRlIGZ1biByb3VuZGVkTWF4KHJhdzogTG9uZyk6IExvbmcgPSB3aGVuIHsKICAgICAgICByYXcgPCA2MF8wMDAgLT4gNjBfMDAwTAogICAgICAgIHJhdyA8IDEwICogNjBfMDAwIC0+ICgocmF3ICsgNTlfOTk5KSAvIDYwXzAwMCkgKiA2MF8wMDBMCiAgICAgICAgcmF3IDwgNjAgKiA2MF8wMDAgLT4gKChyYXcgKyA1ICogNjBfMDAwIC0gMSkgLyAoNSAqIDYwXzAwMCkpICogNSAqIDYwXzAwMEwKICAgICAgICByYXcgPCAxMiAqIDM2MDBfMDAwIC0+ICgocmF3ICsgMzYwMF8wMDAgLSAxKSAvIDM2MDBfMDAwKSAqIDM2MDBfMDAwTAogICAgICAgIGVsc2UgLT4gKChyYXcgKyA0ICogMzYwMF8wMDAgLSAxKSAvICg0ICogMzYwMF8wMDApKSAqIDQgKiAzNjAwXzAwMEwKICAgIH0KCiAgICBwcml2YXRlIGZ1biBmb3JtYXRBeGlzKG1zOiBMb25nKTogU3RyaW5nIHsKICAgICAgICB2YWwgbWludXRlcyA9IG1zIC8gNjBfMDAwTAogICAgICAgIHJldHVybiBpZiAobWludXRlcyA+PSA2MEwpICIke21pbnV0ZXMgLyA2MEx9aCIgZWxzZSAiJHttaW51dGVzfW0iCiAgICB9Cn0K
+package io.legado.app.ui.widget
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.View
+import androidx.core.content.ContextCompat
+import io.legado.app.R
+import io.legado.app.lib.theme.ThemeStore
+import io.legado.app.utils.ColorUtils
+import io.legado.app.utils.dpToPx
+import kotlin.math.min
+
+/**
+ * F10: MD3 阅读时长分布柱状图（按周期展示日/月柱，主题色圆角柱 + 取整刻度）
+ */
+class ReadDurationBarChartView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null
+) : View(context, attrs) {
+
+    var onBarClick: ((Int, Long) -> Unit)? = null
+
+    private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val barRect = RectF()
+
+    private val yAxisWidth = 34f.dpToPx()
+    private val yAxisGap = 6f.dpToPx()
+    private val labelHeight = 20f.dpToPx()
+    private val maxBarWidth = 16f.dpToPx()
+    private val topRadius = 4f.dpToPx()
+
+    private var entries: List<Pair<String, Long>> = emptyList()
+    private var accentColor = 0
+    private var surfaceColor = 0
+    private var emptyBarColor = 0
+    private var textColor = 0
+    private var maxValue = 1L
+    private var chartLeft = 0f
+    private var chartTop = 0f
+    private var chartHeight = 0f
+    private var slotWidth = 0f
+
+    fun submit(data: List<Pair<String, Long>>) {
+        entries = data
+        accentColor = ThemeStore.accentColor(context)
+        surfaceColor = ContextCompat.getColor(context, R.color.background_card)
+        emptyBarColor = ColorUtils.blendColors(surfaceColor, accentColor, 0.14f)
+        textColor = ContextCompat.getColor(context, R.color.tv_text_summary)
+        maxValue = roundedMax(data.maxOfOrNull { it.second }?.coerceAtLeast(1L) ?: 1L)
+        requestLayout()
+        invalidate()
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.getSize(widthMeasureSpec)
+        val height = MeasureSpec.getSize(heightMeasureSpec)
+        setMeasuredDimension(width, height)
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (entries.isEmpty()) return
+        chartLeft = paddingLeft + yAxisWidth + yAxisGap
+        chartTop = paddingTop.toFloat()
+        chartHeight = (height - paddingTop - paddingBottom - labelHeight).coerceAtLeast(1f)
+        val chartWidth = (width - paddingRight - chartLeft).coerceAtLeast(1f)
+
+        textPaint.color = textColor
+        textPaint.textSize = 9f.dpToPx()
+        textPaint.textAlign = Paint.Align.RIGHT
+        canvas.drawText(formatAxis(maxValue), chartLeft - yAxisGap, chartTop + 9f.dpToPx(), textPaint)
+        canvas.drawText("0", chartLeft - yAxisGap, chartTop + chartHeight, textPaint)
+
+        slotWidth = chartWidth / entries.size
+        val barWidth = min(maxBarWidth, slotWidth * if (entries.size > 20) 0.8f else 0.6f)
+
+        entries.forEachIndexed { index, (label, value) ->
+            val centerX = chartLeft + slotWidth * (index + 0.5f)
+            val ratio = (value.toFloat() / maxValue.toFloat()).coerceIn(0f, 1f)
+            val barHeight = if (value > 0) (chartHeight * ratio).coerceAtLeast(3f.dpToPx()) else 0f
+            if (barHeight > 0f) {
+                barRect.set(centerX - barWidth / 2, chartTop + chartHeight - barHeight,
+                    centerX + barWidth / 2, chartTop + chartHeight)
+                barPaint.color = accentColor
+                canvas.drawRoundRect(barRect, topRadius, topRadius, barPaint)
+                // 盖平底部圆角，只保留顶部圆角（MD3 效果）
+                barRect.set(centerX - barWidth / 2, chartTop + chartHeight - topRadius,
+                    centerX + barWidth / 2, chartTop + chartHeight)
+                canvas.drawRect(barRect, barPaint)
+            } else {
+                barRect.set(centerX - barWidth / 2, chartTop + chartHeight - 2f.dpToPx(),
+                    centerX + barWidth / 2, chartTop + chartHeight)
+                barPaint.color = emptyBarColor
+                canvas.drawRoundRect(barRect, 1f.dpToPx(), 1f.dpToPx(), barPaint)
+            }
+            if (label.isNotEmpty()) {
+                textPaint.textAlign = Paint.Align.CENTER
+                canvas.drawText(label, centerX, chartTop + chartHeight + 14f.dpToPx(), textPaint)
+            }
+        }
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (event.action == MotionEvent.ACTION_UP && entries.isNotEmpty() && slotWidth > 0f) {
+            val index = ((event.x - chartLeft) / slotWidth).toInt()
+            entries.getOrNull(index)?.let { (_, value) ->
+                onBarClick?.invoke(index, value)
+                performClick()
+            }
+        }
+        return super.onTouchEvent(event)
+    }
+
+    private fun roundedMax(raw: Long): Long = when {
+        raw < 60_000 -> 60_000L
+        raw < 10 * 60_000 -> ((raw + 59_999) / 60_000) * 60_000L
+        raw < 60 * 60_000 -> ((raw + 5 * 60_000 - 1) / (5 * 60_000)) * 5 * 60_000L
+        raw < 12 * 3600_000 -> ((raw + 3600_000 - 1) / 3600_000) * 3600_000L
+        else -> ((raw + 4 * 3600_000 - 1) / (4 * 3600_000)) * 4 * 3600_000L
+    }
+
+    private fun formatAxis(ms: Long): String {
+        val minutes = ms / 60_000L
+        return if (minutes >= 60L) "${minutes / 60L}h" else "${minutes}m"
+    }
+}

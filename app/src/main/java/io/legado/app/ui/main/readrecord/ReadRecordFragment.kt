@@ -1,1 +1,449 @@
-cGFja2FnZSBpby5sZWdhZG8uYXBwLnVpLm1haW4ucmVhZHJlY29yZAoKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuQ29sb3IKaW1wb3J0IGFuZHJvaWQuZ3JhcGhpY3MuZHJhd2FibGUuR3JhZGllbnREcmF3YWJsZQppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5kcmF3YWJsZS5MYXllckRyYXdhYmxlCmltcG9ydCBhbmRyb2lkLm5ldC5VcmkKaW1wb3J0IGFuZHJvaWQub3MuQnVuZGxlCmltcG9ydCBhbmRyb2lkLnZpZXcuTGF5b3V0SW5mbGF0ZXIKaW1wb3J0IGFuZHJvaWQudmlldy5WaWV3CmltcG9ydCBhbmRyb2lkeC5hY3Rpdml0eS5yZXN1bHQuY29udHJhY3QuQWN0aXZpdHlSZXN1bHRDb250cmFjdHMKaW1wb3J0IGFuZHJvaWR4LmFwcGNvbXBhdC5hcHAuQWxlcnREaWFsb2cKaW1wb3J0IGFuZHJvaWR4LmNvcmUuY29udGVudC5Db250ZXh0Q29tcGF0CmltcG9ydCBhbmRyb2lkeC5jb3JlLnZpZXcuaXNWaXNpYmxlCmltcG9ydCBhbmRyb2lkeC5jb3JlLnZpZXcuc2V0UGFkZGluZwppbXBvcnQgYW5kcm9pZHgubGlmZWN5Y2xlLmxpZmVjeWNsZVNjb3BlCmltcG9ydCBjb20uYnVtcHRlY2guZ2xpZGUuR2xpZGUKaW1wb3J0IGlvLmxlZ2Fkby5hcHAuUgppbXBvcnQgaW8ubGVnYWRvLmFwcC5iYXNlLkJhc2VGcmFnbWVudAppbXBvcnQgaW8ubGVnYWRvLmFwcC5kYXRhLmFwcERiCmltcG9ydCBpby5sZWdhZG8uYXBwLmRhdGEuZW50aXRpZXMuQm9vawppbXBvcnQgaW8ubGVnYWRvLmFwcC5kYXRhLmVudGl0aWVzLlJlYWRSZWNvcmRTaG93CmltcG9ydCBpby5sZWdhZG8uYXBwLmRhdGFiaW5kaW5nLkZyYWdtZW50UmVhZFJlY29yZEJpbmRpbmcKaW1wb3J0IGlvLmxlZ2Fkby5hcHAuZGF0YWJpbmRpbmcuSXRlbVJlYWRSZWNvcmRSYW5raW5nQmluZGluZwppbXBvcnQgaW8ubGVnYWRvLmFwcC5oZWxwLlJlYWRSZWNvcmREYWlseUhlbHBlcgppbXBvcnQgaW8ubGVnYWRvLmFwcC5oZWxwLmJvb2suQm9va1N0YXR1cwppbXBvcnQgaW8ubGVnYWRvLmFwcC5oZWxwLmJvb2suZ2V0UmVhZFN0YXR1cwppbXBvcnQgaW8ubGVnYWRvLmFwcC5oZWxwLmNvbmZpZy5BcHBDb25maWcKaW1wb3J0IGlvLmxlZ2Fkby5hcHAubGliLnRoZW1lLlRoZW1lU3RvcmUKaW1wb3J0IGlvLmxlZ2Fkby5hcHAubW9kZWwuQm9va0NvdmVyCmltcG9ydCBpby5sZWdhZG8uYXBwLnVpLmJvb2suaW5mby5Cb29rSW5mb0FjdGl2aXR5CmltcG9ydCBpby5sZWdhZG8uYXBwLnVpLm1haW4uTWFpbkZyYWdtZW50SW50ZXJmYWNlCmltcG9ydCBpby5sZWdhZG8uYXBwLnVpLndpZGdldC5SZWFkSGVhdG1hcENlbGwKaW1wb3J0IGlvLmxlZ2Fkby5hcHAudXRpbHMuQ29sb3JVdGlscwppbXBvcnQgaW8ubGVnYWRvLmFwcC51dGlscy5kcFRvUHgKaW1wb3J0IGlvLmxlZ2Fkby5hcHAudXRpbHMuc3RhcnRBY3Rpdml0eQppbXBvcnQgaW8ubGVnYWRvLmFwcC51dGlscy52aWV3YmluZGluZ2RlbGVnYXRlLnZpZXdCaW5kaW5nCmltcG9ydCBrb3RsaW54LmNvcm91dGluZXMuRGlzcGF0Y2hlcnMuSU8KaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy5sYXVuY2gKaW1wb3J0IGtvdGxpbnguY29yb3V0aW5lcy53aXRoQ29udGV4dAppbXBvcnQgamF2YS5pby5GaWxlCmltcG9ydCBqYXZhLnRpbWUuRGF5T2ZXZWVrCmltcG9ydCBqYXZhLnRpbWUuTG9jYWxEYXRlCmltcG9ydCBqYXZhLnRpbWUuTG9jYWxUaW1lCmltcG9ydCBqYXZhLnRpbWUuWWVhck1vbnRoCmltcG9ydCBqYXZhLnRpbWUuWm9uZUlkCmltcG9ydCBqYXZhLnRpbWUuZm9ybWF0LkRhdGVUaW1lRm9ybWF0dGVyCmltcG9ydCBqYXZhLnRpbWUudGVtcG9yYWwuVGVtcG9yYWxBZGp1c3RlcnMKaW1wb3J0IGtvdGxpbi5tYXRoLnJvdW5kVG9JbnQKCi8qKgogKiBGMTA6IE1EMyDpmIXor7vmgLvop4jvvIjml6Uv5ZGoL+aciC/lubQv5oC7ICsg5p+x54q25Zu+ICsgNSDpobnpmIXor7vmlbDmja4gKyDng63lipvlm74gKyDmjpLooYwgKyDml6XljobvvIkKICog6aG256uv5L+d55WZIEFSQyDpo47moLzlpLTlg4/kuI7mr4/ml6XpmIXor7vnm67moIfjgIIKICovCmNsYXNzIFJlYWRSZWNvcmRGcmFnbWVudCgpIDogQmFzZUZyYWdtZW50KFIubGF5b3V0LmZyYWdtZW50X3JlYWRfcmVjb3JkKSwgTWFpbkZyYWdtZW50SW50ZXJmYWNlIHsKCiAgICBjb25zdHJ1Y3Rvcihwb3NpdGlvbjogSW50KSA6IHRoaXMoKSB7CiAgICAgICAgYXJndW1lbnRzID0gQnVuZGxlKCkuYXBwbHkgeyBwdXRJbnQoInBvc2l0aW9uIiwgcG9zaXRpb24pIH0KICAgIH0KCiAgICBvdmVycmlkZSB2YWwgcG9zaXRpb246IEludD8gZ2V0KCkgPSBhcmd1bWVudHM/LmdldEludCgicG9zaXRpb24iKQoKICAgIHByaXZhdGUgdmFsIGJpbmRpbmcgYnkgdmlld0JpbmRpbmcoRnJhZ21lbnRSZWFkUmVjb3JkQmluZGluZzo6YmluZCkKCiAgICBwcml2YXRlIGVudW0gY2xhc3MgUGVyaW9kIHsgREFZLCBXRUVLLCBNT05USCwgWUVBUiwgQUxMIH0KCiAgICBwcml2YXRlIHZhciBwZXJpb2QgPSBQZXJpb2QuREFZCiAgICBwcml2YXRlIHZhciByZWZlcmVuY2VEYXRlOiBMb2NhbERhdGUgPSBMb2NhbERhdGUubm93KCkKICAgIHByaXZhdGUgdmFyIGN1cnJlbnREYXRhOiBSZWNvcmREYXRhPyA9IG51bGwKCiAgICBwcml2YXRlIHZhbCBwaWNrQXZhdGFyID0gcmVnaXN0ZXJGb3JBY3Rpdml0eVJlc3VsdChBY3Rpdml0eVJlc3VsdENvbnRyYWN0cy5HZXRDb250ZW50KCkpIHsgdXJpOiBVcmk/IC0+CiAgICAgICAgdXJpID86IHJldHVybkByZWdpc3RlckZvckFjdGl2aXR5UmVzdWx0CiAgICAgICAgcnVuQ2F0Y2hpbmcgewogICAgICAgICAgICB2YWwgb3V0ID0gRmlsZShyZXF1aXJlQ29udGV4dCgpLmZpbGVzRGlyLCAicmVhZF9yZWNvcmRfYXZhdGFyLmpwZyIpCiAgICAgICAgICAgIHJlcXVpcmVDb250ZXh0KCkuY29udGVudFJlc29sdmVyLm9wZW5JbnB1dFN0cmVhbSh1cmkpPy51c2UgeyBpbnB1dCAtPgogICAgICAgICAgICAgICAgb3V0Lm91dHB1dFN0cmVhbSgpLnVzZSB7IGlucHV0LmNvcHlUbyhpdCkgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIEFwcENvbmZpZy5yZWFkUmVjb3JkQXZhdGFyID0gb3V0LmFic29sdXRlUGF0aAogICAgICAgICAgICB1cEF2YXRhcigpCiAgICAgICAgfQogICAgfQoKICAgIG92ZXJyaWRlIGZ1biBvbkZyYWdtZW50Q3JlYXRlZCh2aWV3OiBWaWV3LCBzYXZlZEluc3RhbmNlU3RhdGU6IEJ1bmRsZT8pIHsKICAgICAgICBzZXRTdXBwb3J0VG9vbGJhcihiaW5kaW5nLnRpdGxlQmFyLnRvb2xiYXIpCiAgICAgICAgaW5pdFZpZXcoKQogICAgICAgIGxvYWREYXRhKCkKICAgIH0KCiAgICBvdmVycmlkZSBmdW4gb25SZXN1bWUoKSB7CiAgICAgICAgc3VwZXIub25SZXN1bWUoKQogICAgICAgIGlmICh2aWV3ICE9IG51bGwpIGxvYWREYXRhKCkKICAgIH0KCiAgICBwcml2YXRlIGZ1biBpbml0VmlldygpID0gYmluZGluZy5ydW4gewogICAgICAgIHZhbCB0YWJzID0gbGlzdE9mKHRhYkRheSwgdGFiV2VlaywgdGFiTW9udGgsIHRhYlllYXIsIHRhYkFsbCkKICAgICAgICB2YWwgcGVyaW9kcyA9IGxpc3RPZihQZXJpb2QuREFZLCBQZXJpb2QuV0VFSywgUGVyaW9kLk1PTlRILCBQZXJpb2QuWUVBUiwgUGVyaW9kLkFMTCkKICAgICAgICB0YWJzLmZvckVhY2hJbmRleGVkIHsgaW5kZXgsIHRhYiAtPgogICAgICAgICAgICB0YWIuc2V0T25DbGlja0xpc3RlbmVyIHsKICAgICAgICAgICAgICAgIHBlcmlvZCA9IHBlcmlvZHNbaW5kZXhdCiAgICAgICAgICAgICAgICByZWZlcmVuY2VEYXRlID0gTG9jYWxEYXRlLm5vdygpCiAgICAgICAgICAgICAgICByZW5kZXJQZXJpb2RUYWJzKCkKICAgICAgICAgICAgICAgIHJlbmRlcigpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgYnRuUHJldi5zZXRPbkNsaWNrTGlzdGVuZXIgeyBzaGlmdERhdGUoLTEpIH0KICAgICAgICBidG5OZXh0LnNldE9uQ2xpY2tMaXN0ZW5lciB7IHNoaWZ0RGF0ZSgxKSB9CiAgICAgICAgbGxHb2FsLnNldE9uQ2xpY2tMaXN0ZW5lciB7IHNob3dHb2FsQWxlcnQoKSB9CiAgICAgICAgaXZBdmF0YXIuc2V0T25DbGlja0xpc3RlbmVyIHsgcGlja0F2YXRhci5sYXVuY2goImltYWdlLyoiKSB9CiAgICAgICAgaXZHb2FsRWRpdC5zZXRPbkNsaWNrTGlzdGVuZXIgeyBzaG93R29hbEFsZXJ0KCkgfQogICAgICAgIGh2UmVhZC5vbkNlbGxDbGljayA9IHsgY2VsbCAtPgogICAgICAgICAgICB0dkhlYXRtYXBUaXAudGV4dCA9ICIke2NlbGwuZGF0ZS5mb3JtYXQoZGF0ZUZvcm1hdHRlcil944CAJHtmb3JtYXREdXJhdGlvbihjZWxsLnJlYWRUaW1lKX0iCiAgICAgICAgfQogICAgICAgIGJhcmNoYXJ0Lm9uQmFyQ2xpY2sgPSB7IF8sIHZhbHVlIC0+CiAgICAgICAgICAgIHR2SGVhdG1hcFRpcC50ZXh0ID0gZm9ybWF0RHVyYXRpb24odmFsdWUpCiAgICAgICAgfQogICAgICAgIHJjdkNhbGVuZGFyLm9uRGF0ZUNsaWNrID0geyBkYXRlIC0+CiAgICAgICAgICAgIHBlcmlvZCA9IFBlcmlvZC5EQVkKICAgICAgICAgICAgcmVmZXJlbmNlRGF0ZSA9IGRhdGUKICAgICAgICAgICAgcmVuZGVyUGVyaW9kVGFicygpCiAgICAgICAgICAgIHJlbmRlcigpCiAgICAgICAgfQogICAgICAgIHVwQXZhdGFyKCkKICAgICAgICByZW5kZXJQZXJpb2RUYWJzKCkKICAgIH0KCiAgICBwcml2YXRlIGZ1biBzaGlmdERhdGUoZGVsdGE6IEludCkgewogICAgICAgIGlmIChwZXJpb2QgPT0gUGVyaW9kLkFMTCkgcmV0dXJuCiAgICAgICAgcmVmZXJlbmNlRGF0ZSA9IHdoZW4gKHBlcmlvZCkgewogICAgICAgICAgICBQZXJpb2QuREFZIC0+IHJlZmVyZW5jZURhdGUucGx1c0RheXMoZGVsdGEudG9Mb25nKCkpCiAgICAgICAgICAgIFBlcmlvZC5XRUVLIC0+IHJlZmVyZW5jZURhdGUucGx1c1dlZWtzKGRlbHRhLnRvTG9uZygpKQogICAgICAgICAgICBQZXJpb2QuTU9OVEggLT4gcmVmZXJlbmNlRGF0ZS5wbHVzTW9udGhzKGRlbHRhLnRvTG9uZygpKQogICAgICAgICAgICBQZXJpb2QuWUVBUiAtPiByZWZlcmVuY2VEYXRlLnBsdXNZZWFycyhkZWx0YS50b0xvbmcoKSkKICAgICAgICAgICAgUGVyaW9kLkFMTCAtPiByZWZlcmVuY2VEYXRlCiAgICAgICAgfQogICAgICAgIHJlbmRlcigpCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gdXBUaGVtZSgpIHsKICAgICAgICB2YWwgYWNjZW50ID0gVGhlbWVTdG9yZS5hY2NlbnRDb2xvcihyZXF1aXJlQ29udGV4dCgpKQogICAgICAgIGJpbmRpbmcucnVuIHsKICAgICAgICAgICAgKHBiR29hbC5wcm9ncmVzc0RyYXdhYmxlIGFzPyBMYXllckRyYXdhYmxlKQogICAgICAgICAgICAgICAgPy5maW5kRHJhd2FibGVCeUxheWVySWQoYW5kcm9pZC5SLmlkLnByb2dyZXNzKQogICAgICAgICAgICAgICAgPy5zZXRUaW50KGFjY2VudCkKICAgICAgICAgICAgbGlzdE9mKGljQ2hhcnQsIGljU3RhdHMsIGljSGVhdG1hcCwgaWNSYW5raW5nLCBpY0NhbGVuZGFyKS5mb3JFYWNoIHsKICAgICAgICAgICAgICAgIGl0LnNldENvbG9yRmlsdGVyKGFjY2VudCwgYW5kcm9pZC5ncmFwaGljcy5Qb3J0ZXJEdWZmLk1vZGUuU1JDX0lOKQogICAgICAgICAgICB9CiAgICAgICAgICAgIGxpc3RPZih0dlN0YXRUaW1lLCB0dlN0YXREYXlzLCB0dlN0YXRCb29rcywgdHZTdGF0RmluaXNoZWQsIHR2U3RhdFJlYWRpbmcpLmZvckVhY2ggewogICAgICAgICAgICAgICAgaXQuc2V0VGV4dENvbG9yKGFjY2VudCkKICAgICAgICAgICAgfQogICAgICAgICAgICB2YWwgbGVnZW5kcyA9IGxpc3RPZihsZWdlbmQwLCBsZWdlbmQxLCBsZWdlbmQyLCBsZWdlbmQzKQogICAgICAgICAgICBodlJlYWQubGVnZW5kQ29sb3JzKCkuZm9yRWFjaEluZGV4ZWQgeyBpbmRleCwgY29sb3IgLT4KICAgICAgICAgICAgICAgIGxlZ2VuZHMuZ2V0T3JOdWxsKGluZGV4KT8uc2V0QmFja2dyb3VuZENvbG9yKGNvbG9yKQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHJlbmRlclBlcmlvZFRhYnMoKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJlbmRlclBlcmlvZFRhYnMoKSB7CiAgICAgICAgdmFsIGFjY2VudCA9IFRoZW1lU3RvcmUuYWNjZW50Q29sb3IocmVxdWlyZUNvbnRleHQoKSkKICAgICAgICB2YWwgcHJpbWFyeSA9IENvbnRleHRDb21wYXQuZ2V0Q29sb3IocmVxdWlyZUNvbnRleHQoKSwgUi5jb2xvci5wcmltYXJ5VGV4dCkKICAgICAgICB2YWwgdGFicyA9IGxpc3RPZihiaW5kaW5nLnRhYkRheSwgYmluZGluZy50YWJXZWVrLCBiaW5kaW5nLnRhYk1vbnRoLCBiaW5kaW5nLnRhYlllYXIsIGJpbmRpbmcudGFiQWxsKQogICAgICAgIHZhbCBwZXJpb2RzID0gbGlzdE9mKFBlcmlvZC5EQVksIFBlcmlvZC5XRUVLLCBQZXJpb2QuTU9OVEgsIFBlcmlvZC5ZRUFSLCBQZXJpb2QuQUxMKQogICAgICAgIHRhYnMuZm9yRWFjaEluZGV4ZWQgeyBpbmRleCwgdGFiIC0+CiAgICAgICAgICAgIHZhbCBzZWxlY3RlZCA9IHBlcmlvZHNbaW5kZXhdID09IHBlcmlvZAogICAgICAgICAgICB0YWIuYmFja2dyb3VuZCA9IGlmIChzZWxlY3RlZCkgewogICAgICAgICAgICAgICAgR3JhZGllbnREcmF3YWJsZSgpLmFwcGx5IHsKICAgICAgICAgICAgICAgICAgICBjb3JuZXJSYWRpdXMgPSAxMGYuZHBUb1B4KCkKICAgICAgICAgICAgICAgICAgICBzZXRDb2xvcihhY2NlbnQpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBudWxsCiAgICAgICAgICAgIH0KICAgICAgICAgICAgdGFiLnNldFRleHRDb2xvcihpZiAoc2VsZWN0ZWQpIENvbG9yLldISVRFIGVsc2UgcHJpbWFyeSkKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBmdW4gdXBBdmF0YXIoKSB7CiAgICAgICAgdmFsIHBhdGggPSBBcHBDb25maWcucmVhZFJlY29yZEF2YXRhcgogICAgICAgIHZhbCBhdmF0YXJGaWxlID0gaWYgKHBhdGguaXNOdWxsT3JCbGFuaygpKSBudWxsIGVsc2UgRmlsZShwYXRoKQogICAgICAgIGlmIChhdmF0YXJGaWxlPy5leGlzdHMoKSA9PSB0cnVlKSB7CiAgICAgICAgICAgIEdsaWRlLndpdGgoYmluZGluZy5pdkF2YXRhcikKICAgICAgICAgICAgICAgIC5sb2FkKGF2YXRhckZpbGUpCiAgICAgICAgICAgICAgICAuY2lyY2xlQ3JvcCgpCiAgICAgICAgICAgICAgICAuaW50byhiaW5kaW5nLml2QXZhdGFyKQogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIEdsaWRlLndpdGgoYmluZGluZy5pdkF2YXRhcikKICAgICAgICAgICAgICAgIC5sb2FkKFIuZHJhd2FibGUuaWNfcmVhZF9yZWNvcmRfZGVmYXVsdF9hdmF0YXIpCiAgICAgICAgICAgICAgICAuY2lyY2xlQ3JvcCgpCiAgICAgICAgICAgICAgICAuaW50byhiaW5kaW5nLml2QXZhdGFyKQogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIGZ1biBzaG93R29hbEFsZXJ0KCkgewogICAgICAgIHZhbCBwYWRkaW5nID0gKDE2ICogcmVzb3VyY2VzLmRpc3BsYXlNZXRyaWNzLmRlbnNpdHkpLnRvSW50KCkKICAgICAgICB2YWwgZWRpdFZpZXcgPSBhbmRyb2lkLndpZGdldC5FZGl0VGV4dChyZXF1aXJlQ29udGV4dCgpKS5hcHBseSB7CiAgICAgICAgICAgIGlucHV0VHlwZSA9IGFuZHJvaWQudGV4dC5JbnB1dFR5cGUuVFlQRV9DTEFTU19OVU1CRVIKICAgICAgICAgICAgaGludCA9IGdldFN0cmluZyhSLnN0cmluZy5ycl9nb2FsX2hpbnQpCiAgICAgICAgICAgIHNldFRleHQoQXBwQ29uZmlnLnJlYWRHb2FsTWludXRlcy50b1N0cmluZygpKQogICAgICAgICAgICBzZXRTZWxlY3Rpb24odGV4dC5sZW5ndGgpCiAgICAgICAgICAgIHNldFBhZGRpbmcocGFkZGluZywgcGFkZGluZyAvIDIsIHBhZGRpbmcsIDApCiAgICAgICAgfQogICAgICAgIEFsZXJ0RGlhbG9nLkJ1aWxkZXIocmVxdWlyZUNvbnRleHQoKSkKICAgICAgICAgICAgLnNldFRpdGxlKFIuc3RyaW5nLnJlYWRfZ29hbCkKICAgICAgICAgICAgLnNldFZpZXcoZWRpdFZpZXcpCiAgICAgICAgICAgIC5zZXRQb3NpdGl2ZUJ1dHRvbihhbmRyb2lkLlIuc3RyaW5nLm9rKSB7IF8sIF8gLT4KICAgICAgICAgICAgICAgIHZhbCBtaW51dGVzID0gZWRpdFZpZXcudGV4dD8udG9TdHJpbmcoKT8udG9JbnRPck51bGwoKSA/OiAwCiAgICAgICAgICAgICAgICBpZiAobWludXRlcyA+IDApIHsKICAgICAgICAgICAgICAgICAgICBBcHBDb25maWcucmVhZEdvYWxNaW51dGVzID0gbWludXRlcwogICAgICAgICAgICAgICAgICAgIHJlbmRlcigpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgLnNldE5lZ2F0aXZlQnV0dG9uKGFuZHJvaWQuUi5zdHJpbmcuY2FuY2VsLCBudWxsKQogICAgICAgICAgICAuc2hvdygpCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gbG9hZERhdGEoKSB7CiAgICAgICAgdmlld0xpZmVjeWNsZU93bmVyLmxpZmVjeWNsZVNjb3BlLmxhdW5jaCB7CiAgICAgICAgICAgIHZhbCByYW5nZSA9IHBlcmlvZFJhbmdlKCkKICAgICAgICAgICAgdmFsIGRhdGEgPSB3aXRoQ29udGV4dChJTykgewogICAgICAgICAgICAgICAgUmVjb3JkRGF0YSgKICAgICAgICAgICAgICAgICAgICBkYWlseSA9IFJlYWRSZWNvcmREYWlseUhlbHBlci5nZXRBbGwoKSwKICAgICAgICAgICAgICAgICAgICBhbGxUaW1lID0gYXBwRGIucmVhZFJlY29yZERhby5hbGxUaW1lLAogICAgICAgICAgICAgICAgICAgIGJvb2tzID0gYXBwRGIuYm9va0Rhby5hbGwsCiAgICAgICAgICAgICAgICAgICAgcmVhZFNob3dzID0gYXBwRGIucmVhZFJlY29yZERhby5hbGxTaG93LAogICAgICAgICAgICAgICAgICAgIGJvb2tEYWlseSA9IFJlYWRSZWNvcmREYWlseUhlbHBlci5nZXRCb29rVGltZXMocmFuZ2UuZmlyc3QsIHJhbmdlLnNlY29uZCkKICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgfQogICAgICAgICAgICBjdXJyZW50RGF0YSA9IGRhdGEKICAgICAgICAgICAgcmVuZGVyKCkKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBmdW4gcmVuZGVyKCkgewogICAgICAgIHZhbCBkYXRhID0gY3VycmVudERhdGEgPzogcmV0dXJuCiAgICAgICAgdmFsIGRhaWx5ID0gZGF0YS5kYWlseQogICAgICAgIHZhbCByYW5nZSA9IHBlcmlvZFJhbmdlKCkKICAgICAgICB2YWwgdG9kYXlUaW1lID0gZGFpbHlbTG9jYWxEYXRlLm5vdygpXSA/OiAwTAogICAgICAgIHZhbCBnb2FsTXMgPSBBcHBDb25maWcucmVhZEdvYWxNaW51dGVzICogNjBfMDAwTAogICAgICAgIHZhbCB0b2RheU1pbnV0ZXMgPSAodG9kYXlUaW1lIC8gNjBfMDAwZikucm91bmRUb0ludCgpCiAgICAgICAgYmluZGluZy50dkdvYWxQcm9ncmVzcy50ZXh0ID0gZ2V0U3RyaW5nKAogICAgICAgICAgICBSLnN0cmluZy5ycl9nb2FsX3Byb2dyZXNzX2Zvcm1hdCwgdG9kYXlNaW51dGVzLCBBcHBDb25maWcucmVhZEdvYWxNaW51dGVzCiAgICAgICAgKQogICAgICAgIGJpbmRpbmcucGJHb2FsLnByb2dyZXNzID0gaWYgKGdvYWxNcyA+IDApICh0b2RheVRpbWUgKiAxMDAgLyBnb2FsTXMpLnRvSW50KCkuY29lcmNlSW4oMCwgMTAwKSBlbHNlIDAKCiAgICAgICAgLy8gTUQzIOaXpeacn+WvvOiIquS4juagh+mimAogICAgICAgIGJpbmRpbmcudHZQZXJpb2REYXRlLnRleHQgPSBwZXJpb2RUaXRsZShyYW5nZSkKICAgICAgICBiaW5kaW5nLmJ0blByZXYuaXNWaXNpYmxlID0gcGVyaW9kICE9IFBlcmlvZC5BTEwKICAgICAgICBiaW5kaW5nLmJ0bk5leHQuaXNWaXNpYmxlID0gcGVyaW9kICE9IFBlcmlvZC5BTEwKCiAgICAgICAgLy8gTUQzIOWNoeeJhyAx77ya6ZiF6K+75pe26ZW/5YiG5biD77yIQUxMIOaooeW8j+makOiXj++8jOS4jiBNRDMg5LiA6Ie077yJCiAgICAgICAgYmluZGluZy5jYXJkQ2hhcnQuaXNWaXNpYmxlID0gcGVyaW9kICE9IFBlcmlvZC5BTEwKICAgICAgICBpZiAocGVyaW9kICE9IFBlcmlvZC5BTEwpIHsKICAgICAgICAgICAgYmluZGluZy5iYXJjaGFydC5zdWJtaXQoY2hhcnRFbnRyaWVzKHJhbmdlLCBkYWlseSkpCiAgICAgICAgfQoKICAgICAgICAvLyBNRDMg5Y2h54mHIDLvvJrpmIXor7vmlbDmja4gNSDpobkKICAgICAgICB2YWwgdG90YWxUaW1lID0gaWYgKHBlcmlvZCA9PSBQZXJpb2QuQUxMKSB7CiAgICAgICAgICAgIGRhdGEuYWxsVGltZQogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgIHBlcmlvZERheXMocmFuZ2UpLnN1bU9mIHsgZGFpbHlbaXRdID86IDBMIH0KICAgICAgICB9CiAgICAgICAgdmFsIHJlYWRpbmdEYXlzID0gaWYgKHBlcmlvZCA9PSBQZXJpb2QuQUxMKSB7CiAgICAgICAgICAgIGRhaWx5LmNvdW50IHsgaXQudmFsdWUgPiAwTCB9CiAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgcGVyaW9kRGF5cyhyYW5nZSkuY291bnQgeyAoZGFpbHlbaXRdID86IDBMKSA+IDBMIH0KICAgICAgICB9CiAgICAgICAgdmFsIGJvb2tOYW1lcyA9IHBlcmlvZEJvb2tOYW1lcyhkYXRhLCByYW5nZSkKICAgICAgICB2YWwgcGVyaW9kU2hlbGZCb29rcyA9IGRhdGEuYm9va3MuZmlsdGVyIHsgaXQubmFtZSBpbiBib29rTmFtZXMgfQogICAgICAgIHZhbCBmaW5pc2hlZENvdW50ID0gcGVyaW9kU2hlbGZCb29rcy5jb3VudCB7IGl0LmdldFJlYWRTdGF0dXMoKSA9PSBCb29rU3RhdHVzLkZJTklTSEVEIH0KICAgICAgICB2YWwgcmVhZGluZ0NvdW50ID0gcGVyaW9kU2hlbGZCb29rcy5jb3VudCB7IGl0LmdldFJlYWRTdGF0dXMoKSA9PSBCb29rU3RhdHVzLlJFQURJTkcgfQogICAgICAgIGJpbmRpbmcudHZTdGF0VGltZS50ZXh0ID0gZm9ybWF0RHVyYXRpb24odG90YWxUaW1lKQogICAgICAgIGJpbmRpbmcudHZTdGF0RGF5cy50ZXh0ID0gZ2V0U3RyaW5nKFIuc3RyaW5nLnJyX2RheXNfZm9ybWF0LCByZWFkaW5nRGF5cykKICAgICAgICBiaW5kaW5nLnR2U3RhdEJvb2tzLnRleHQgPSBnZXRTdHJpbmcoUi5zdHJpbmcucnJfYm9va3NfZm9ybWF0LCBib29rTmFtZXMuc2l6ZSkKICAgICAgICBiaW5kaW5nLnR2U3RhdEZpbmlzaGVkLnRleHQgPSBnZXRTdHJpbmcoUi5zdHJpbmcucnJfYm9va3NfZm9ybWF0LCBmaW5pc2hlZENvdW50KQogICAgICAgIGJpbmRpbmcudHZTdGF0UmVhZGluZy50ZXh0ID0gZ2V0U3RyaW5nKFIuc3RyaW5nLnJyX2Jvb2tzX2Zvcm1hdCwgcmVhZGluZ0NvdW50KQoKICAgICAgICAvLyBNRDMg5Y2h54mHIDPvvJrng63lipvlm77vvIjmnIDov5EgMjYg5ZGo77yJCiAgICAgICAgdmFsIHN1bmRheSA9IExvY2FsRGF0ZS5ub3coKS53aXRoKFRlbXBvcmFsQWRqdXN0ZXJzLm5leHRPclNhbWUoRGF5T2ZXZWVrLlNVTkRBWSkpCiAgICAgICAgdmFsIG1vbmRheSA9IHN1bmRheS5taW51c1dlZWtzKDI1KS53aXRoKERheU9mV2Vlay5NT05EQVkpCiAgICAgICAgdmFsIGNlbGxzID0gKDAgdW50aWwgMTgyKS5tYXAgeyBpIC0+CiAgICAgICAgICAgIHZhbCBkYXRlID0gbW9uZGF5LnBsdXNEYXlzKGkudG9Mb25nKCkpCiAgICAgICAgICAgIFJlYWRIZWF0bWFwQ2VsbChkYXRlLCBkYWlseVtkYXRlXSA/OiAwTCkKICAgICAgICB9CiAgICAgICAgYmluZGluZy5odlJlYWQuc3VibWl0KGNlbGxzKQogICAgICAgIGJpbmRpbmcudHZIZWF0bWFwVGlwLnRleHQgPSBnZXRTdHJpbmcoUi5zdHJpbmcucnJfaGVhdG1hcF90aXApCgogICAgICAgIC8vIE1EMyDljaHniYcgNO+8muS5puexjemYheivu+aXtumVv+aOkuihjCBUb3AgMTAKICAgICAgICByZW5kZXJSYW5raW5nKGRhdGEsIHJhbmdlKQoKICAgICAgICAvLyBNRDMg5Y2h54mHIDXvvJrpmIXor7vml6XljobvvIjot5/pmo/lvZPliY3lj4LogIPml6XmnJ/miYDlnKjmnIjku73vvIkKICAgICAgICBiaW5kaW5nLnJjdkNhbGVuZGFyLnN1Ym1pdChZZWFyTW9udGguZnJvbShyZWZlcmVuY2VEYXRlKSwgZGFpbHksIHJlZmVyZW5jZURhdGUpCiAgICAgICAgdXBUaGVtZSgpCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gcmVuZGVyUmFua2luZyhkYXRhOiBSZWNvcmREYXRhLCByYW5nZTogUGFpcjxMb2NhbERhdGUsIExvY2FsRGF0ZT4pIHsKICAgICAgICB2YWwgcmFua2luZyA9IHJhbmtpbmdFbnRyaWVzKGRhdGEsIHJhbmdlKQogICAgICAgIGJpbmRpbmcubGxSYW5raW5nLnJlbW92ZUFsbFZpZXdzKCkKICAgICAgICBpZiAocmFua2luZy5pc0VtcHR5KCkpIHsKICAgICAgICAgICAgYmluZGluZy5jYXJkUmFua2luZy5pc1Zpc2libGUgPSBmYWxzZQogICAgICAgICAgICByZXR1cm4KICAgICAgICB9CiAgICAgICAgYmluZGluZy5jYXJkUmFua2luZy5pc1Zpc2libGUgPSB0cnVlCiAgICAgICAgdmFsIGJvb2tzQnlOYW1lID0gZGF0YS5ib29rcy5hc3NvY2lhdGVCeSB7IGl0Lm5hbWUgfQogICAgICAgIHZhbCBhY2NlbnQgPSBUaGVtZVN0b3JlLmFjY2VudENvbG9yKHJlcXVpcmVDb250ZXh0KCkpCiAgICAgICAgdmFsIHNlY29uZGFyeSA9IENvbnRleHRDb21wYXQuZ2V0Q29sb3IocmVxdWlyZUNvbnRleHQoKSwgUi5jb2xvci50dl90ZXh0X3N1bW1hcnkpCiAgICAgICAgdmFsIGluZmxhdGVyID0gTGF5b3V0SW5mbGF0ZXIuZnJvbShyZXF1aXJlQ29udGV4dCgpKQogICAgICAgIHJhbmtpbmcuZm9yRWFjaEluZGV4ZWQgeyBpbmRleCwgKGJvb2tOYW1lLCByZWFkVGltZSkgLT4KICAgICAgICAgICAgdmFsIGl0ZW0gPSBJdGVtUmVhZFJlY29yZFJhbmtpbmdCaW5kaW5nLmluZmxhdGUoaW5mbGF0ZXIsIGJpbmRpbmcubGxSYW5raW5nLCBmYWxzZSkKICAgICAgICAgICAgaXRlbS50dlJhbmsudGV4dCA9IChpbmRleCArIDEpLnRvU3RyaW5nKCkKICAgICAgICAgICAgaXRlbS50dlJhbmsuc2V0VGV4dENvbG9yKGlmIChpbmRleCA8IDMpIGFjY2VudCBlbHNlIHNlY29uZGFyeSkKICAgICAgICAgICAgaXRlbS50dlRpbWUudGV4dCA9IGZvcm1hdER1cmF0aW9uKHJlYWRUaW1lKQogICAgICAgICAgICBpdGVtLnR2VGltZS5zZXRUZXh0Q29sb3IoYWNjZW50KQogICAgICAgICAgICB2YWwgYm9vayA9IGJvb2tzQnlOYW1lW2Jvb2tOYW1lXQogICAgICAgICAgICBpdGVtLnR2TmFtZS50ZXh0ID0gYm9va05hbWUKICAgICAgICAgICAgaXRlbS50dkF1dGhvci50ZXh0ID0gYm9vaz8uYXV0aG9yLm9yRW1wdHkoKQogICAgICAgICAgICBpZiAoYm9vayAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICBCb29rQ292ZXIubG9hZChyZXF1aXJlQ29udGV4dCgpLCBib29rLmdldERpc3BsYXlDb3ZlcigpLCBzb3VyY2VPcmlnaW4gPSBib29rLm9yaWdpbikKICAgICAgICAgICAgICAgICAgICAuaW50byhpdGVtLml2Q292ZXIpCiAgICAgICAgICAgIH0KICAgICAgICAgICAgaXRlbS5yb290LnNldE9uQ2xpY2tMaXN0ZW5lciB7CiAgICAgICAgICAgICAgICBpZiAoYm9vayAhPSBudWxsKSB7CiAgICAgICAgICAgICAgICAgICAgc3RhcnRBY3Rpdml0eTxCb29rSW5mb0FjdGl2aXR5PiB7CiAgICAgICAgICAgICAgICAgICAgICAgIHB1dEV4dHJhKCJuYW1lIiwgYm9vay5uYW1lKQogICAgICAgICAgICAgICAgICAgICAgICBwdXRFeHRyYSgiYXV0aG9yIiwgYm9vay5hdXRob3IpCiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICBiaW5kaW5nLnR2SGVhdG1hcFRpcC50ZXh0ID0gIiR7Ym9va05hbWV944CAJHtmb3JtYXREdXJhdGlvbihyZWFkVGltZSl9IgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIGJpbmRpbmcubGxSYW5raW5nLmFkZFZpZXcoaXRlbS5yb290KQogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIGZ1biBwZXJpb2RCb29rTmFtZXMoZGF0YTogUmVjb3JkRGF0YSwgcmFuZ2U6IFBhaXI8TG9jYWxEYXRlLCBMb2NhbERhdGU+KTogU2V0PFN0cmluZz4gewogICAgICAgIGlmIChwZXJpb2QgPT0gUGVyaW9kLkFMTCkgewogICAgICAgICAgICByZXR1cm4gZGF0YS5yZWFkU2hvd3MubWFwIHsgaXQuYm9va05hbWUgfS50b1NldCgpCiAgICAgICAgfQogICAgICAgIGlmIChkYXRhLmJvb2tEYWlseS5pc05vdEVtcHR5KCkpIHsKICAgICAgICAgICAgcmV0dXJuIGRhdGEuYm9va0RhaWx5LmtleXMKICAgICAgICB9CiAgICAgICAgdmFsIHN0YXJ0TXMgPSByYW5nZS5maXJzdC5hdFN0YXJ0T2ZEYXkoWm9uZUlkLnN5c3RlbURlZmF1bHQoKSkudG9JbnN0YW50KCkudG9FcG9jaE1pbGxpKCkKICAgICAgICB2YWwgZW5kTXMgPSByYW5nZS5zZWNvbmQuYXRUaW1lKExvY2FsVGltZS5NQVgpLmF0Wm9uZShab25lSWQuc3lzdGVtRGVmYXVsdCgpKS50b0luc3RhbnQoKS50b0Vwb2NoTWlsbGkoKQogICAgICAgIHJldHVybiBkYXRhLnJlYWRTaG93cy5maWx0ZXIgeyBpdC5sYXN0UmVhZCBpbiBzdGFydE1zLi5lbmRNcyB9Lm1hcCB7IGl0LmJvb2tOYW1lIH0udG9TZXQoKQogICAgfQoKICAgIHByaXZhdGUgZnVuIHJhbmtpbmdFbnRyaWVzKGRhdGE6IFJlY29yZERhdGEsIHJhbmdlOiBQYWlyPExvY2FsRGF0ZSwgTG9jYWxEYXRlPik6IExpc3Q8UGFpcjxTdHJpbmcsIExvbmc+PiB7CiAgICAgICAgdmFsIHNvdXJjZSA9IGlmIChwZXJpb2QgPT0gUGVyaW9kLkFMTCkgewogICAgICAgICAgICBkYXRhLnJlYWRTaG93cy5tYXAgeyBpdC5ib29rTmFtZSB0byBpdC5yZWFkVGltZSB9CiAgICAgICAgfSBlbHNlIGlmIChkYXRhLmJvb2tEYWlseS5pc05vdEVtcHR5KCkpIHsKICAgICAgICAgICAgZGF0YS5ib29rRGFpbHkudG9MaXN0KCkKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICB2YWwgc3RhcnRNcyA9IHJhbmdlLmZpcnN0LmF0U3RhcnRPZkRheShab25lSWQuc3lzdGVtRGVmYXVsdCgpKS50b0luc3RhbnQoKS50b0Vwb2NoTWlsbGkoKQogICAgICAgICAgICB2YWwgZW5kTXMgPSByYW5nZS5zZWNvbmQuYXRUaW1lKExvY2FsVGltZS5NQVgpLmF0Wm9uZShab25lSWQuc3lzdGVtRGVmYXVsdCgpKS50b0luc3RhbnQoKS50b0Vwb2NoTWlsbGkoKQogICAgICAgICAgICBkYXRhLnJlYWRTaG93cy5maWx0ZXIgeyBpdC5sYXN0UmVhZCBpbiBzdGFydE1zLi5lbmRNcyB9Lm1hcCB7IGl0LmJvb2tOYW1lIHRvIGl0LnJlYWRUaW1lIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuIHNvdXJjZS5zb3J0ZWRCeURlc2NlbmRpbmcgeyBpdC5zZWNvbmQgfS50YWtlKDEwKQogICAgfQoKICAgIHByaXZhdGUgZnVuIGNoYXJ0RW50cmllcygKICAgICAgICByYW5nZTogUGFpcjxMb2NhbERhdGUsIExvY2FsRGF0ZT4sCiAgICAgICAgZGFpbHk6IE1hcDxMb2NhbERhdGUsIExvbmc+CiAgICApOiBMaXN0PFBhaXI8U3RyaW5nLCBMb25nPj4gewogICAgICAgIHZhbCBlbnRyaWVzID0gbXV0YWJsZUxpc3RPZjxQYWlyPFN0cmluZywgTG9uZz4+KCkKICAgICAgICBpZiAocGVyaW9kID09IFBlcmlvZC5ZRUFSKSB7CiAgICAgICAgICAgIGZvciAobW9udGggaW4gMS4uMTIpIHsKICAgICAgICAgICAgICAgIHZhbCBzdW0gPSBkYWlseS5maWx0ZXJLZXlzIHsKICAgICAgICAgICAgICAgICAgICBpdC55ZWFyID09IHJlZmVyZW5jZURhdGUueWVhciAmJiBpdC5tb250aFZhbHVlID09IG1vbnRoCiAgICAgICAgICAgICAgICB9LnZhbHVlcy5zdW0oKQogICAgICAgICAgICAgICAgZW50cmllcy5hZGQoIiR7bW9udGh95pyIIiB0byBzdW0pCiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIGVudHJpZXMKICAgICAgICB9CiAgICAgICAgdmFyIGN1cnNvciA9IHJhbmdlLmZpcnN0CiAgICAgICAgd2hpbGUgKCFjdXJzb3IuaXNBZnRlcihyYW5nZS5zZWNvbmQpKSB7CiAgICAgICAgICAgIHZhbCBsYWJlbCA9IHdoZW4gKHBlcmlvZCkgewogICAgICAgICAgICAgICAgUGVyaW9kLkRBWSAtPiBjdXJzb3IuZGF5T2ZNb250aC50b1N0cmluZygpCiAgICAgICAgICAgICAgICBQZXJpb2QuV0VFSyAtPiB3ZWVrZGF5TGFiZWwoY3Vyc29yKQogICAgICAgICAgICAgICAgUGVyaW9kLk1PTlRIIC0+IGlmIChjdXJzb3IuZGF5T2ZNb250aCA9PSAxIHx8IGN1cnNvci5kYXlPZk1vbnRoID09IDE1IHx8IGN1cnNvciA9PSByYW5nZS5zZWNvbmQpIHsKICAgICAgICAgICAgICAgICAgICBjdXJzb3IuZGF5T2ZNb250aC50b1N0cmluZygpCiAgICAgICAgICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgICAgICAgICIiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBlbHNlIC0+ICIiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZW50cmllcy5hZGQobGFiZWwgdG8gKGRhaWx5W2N1cnNvcl0gPzogMEwpKQogICAgICAgICAgICBjdXJzb3IgPSBjdXJzb3IucGx1c0RheXMoMSkKICAgICAgICB9CiAgICAgICAgcmV0dXJuIGVudHJpZXMKICAgIH0KCiAgICBwcml2YXRlIGZ1biB3ZWVrZGF5TGFiZWwoZGF0ZTogTG9jYWxEYXRlKTogU3RyaW5nID0gd2hlbiAoZGF0ZS5kYXlPZldlZWspIHsKICAgICAgICBEYXlPZldlZWsuTU9OREFZIC0+ICLkuIAiCiAgICAgICAgRGF5T2ZXZWVrLlRVRVNEQVkgLT4gIuS6jCIKICAgICAgICBEYXlPZldlZWsuV0VETkVTREFZIC0+ICLkuIkiCiAgICAgICAgRGF5T2ZXZWVrLlRIVVJTREFZIC0+ICLlm5siCiAgICAgICAgRGF5T2ZXZWVrLkZSSURBWSAtPiAi5LqUIgogICAgICAgIERheU9mV2Vlay5TQVRVUkRBWSAtPiAi5YWtIgogICAgICAgIERheU9mV2Vlay5TVU5EQVkgLT4gIuaXpSIKICAgIH0KCiAgICBwcml2YXRlIGZ1biBwZXJpb2RSYW5nZSgpOiBQYWlyPExvY2FsRGF0ZSwgTG9jYWxEYXRlPiA9IHdoZW4gKHBlcmlvZCkgewogICAgICAgIFBlcmlvZC5EQVkgLT4gcmVmZXJlbmNlRGF0ZSB0byByZWZlcmVuY2VEYXRlCiAgICAgICAgUGVyaW9kLldFRUsgLT4gcmVmZXJlbmNlRGF0ZS53aXRoKERheU9mV2Vlay5NT05EQVkpIHRvIHJlZmVyZW5jZURhdGUud2l0aChEYXlPZldlZWsuU1VOREFZKQogICAgICAgIFBlcmlvZC5NT05USCAtPiByZWZlcmVuY2VEYXRlLndpdGhEYXlPZk1vbnRoKDEpIHRvIHJlZmVyZW5jZURhdGUud2l0aERheU9mTW9udGgocmVmZXJlbmNlRGF0ZS5sZW5ndGhPZk1vbnRoKCkpCiAgICAgICAgUGVyaW9kLllFQVIgLT4gcmVmZXJlbmNlRGF0ZS53aXRoRGF5T2ZZZWFyKDEpIHRvIHJlZmVyZW5jZURhdGUud2l0aERheU9mWWVhcihyZWZlcmVuY2VEYXRlLmxlbmd0aE9mWWVhcigpKQogICAgICAgIFBlcmlvZC5BTEwgLT4gTG9jYWxEYXRlLk1JTiB0byBMb2NhbERhdGUuTUFYCiAgICB9CgogICAgcHJpdmF0ZSBmdW4gcGVyaW9kRGF5cyhyYW5nZTogUGFpcjxMb2NhbERhdGUsIExvY2FsRGF0ZT4pOiBMaXN0PExvY2FsRGF0ZT4gewogICAgICAgIGlmIChwZXJpb2QgPT0gUGVyaW9kLkFMTCkgcmV0dXJuIGVtcHR5TGlzdCgpCiAgICAgICAgdmFsIGRheXMgPSBtdXRhYmxlTGlzdE9mPExvY2FsRGF0ZT4oKQogICAgICAgIHZhciBjdXJzb3IgPSByYW5nZS5maXJzdAogICAgICAgIHdoaWxlICghY3Vyc29yLmlzQWZ0ZXIocmFuZ2Uuc2Vjb25kKSkgewogICAgICAgICAgICBkYXlzLmFkZChjdXJzb3IpCiAgICAgICAgICAgIGN1cnNvciA9IGN1cnNvci5wbHVzRGF5cygxKQogICAgICAgIH0KICAgICAgICByZXR1cm4gZGF5cwogICAgfQoKICAgIHByaXZhdGUgZnVuIHBlcmlvZFRpdGxlKHJhbmdlOiBQYWlyPExvY2FsRGF0ZSwgTG9jYWxEYXRlPik6IFN0cmluZyA9IHdoZW4gKHBlcmlvZCkgewogICAgICAgIFBlcmlvZC5EQVkgLT4gcmVmZXJlbmNlRGF0ZS5mb3JtYXQoRGF0ZVRpbWVGb3JtYXR0ZXIub2ZQYXR0ZXJuKCJ5eXl55bm0TeaciGTml6UiKSkKICAgICAgICBQZXJpb2QuV0VFSyAtPiAiJHtyYW5nZS5maXJzdC5tb250aFZhbHVlfS4ke3JhbmdlLmZpcnN0LmRheU9mTW9udGh9IC0gJHtyYW5nZS5zZWNvbmQubW9udGhWYWx1ZX0uJHtyYW5nZS5zZWNvbmQuZGF5T2ZNb250aH0iCiAgICAgICAgUGVyaW9kLk1PTlRIIC0+IHJlZmVyZW5jZURhdGUuZm9ybWF0KERhdGVUaW1lRm9ybWF0dGVyLm9mUGF0dGVybigieXl5eeW5tE3mnIgiKSkKICAgICAgICBQZXJpb2QuWUVBUiAtPiByZWZlcmVuY2VEYXRlLmZvcm1hdChEYXRlVGltZUZvcm1hdHRlci5vZlBhdHRlcm4oInl5eXnlubQiKSkKICAgICAgICBQZXJpb2QuQUxMIC0+IGdldFN0cmluZyhSLnN0cmluZy5wZXJpb2RfYWxsKQogICAgfQoKICAgIHByaXZhdGUgZnVuIGZvcm1hdER1cmF0aW9uKG1zOiBMb25nKTogU3RyaW5nIHsKICAgICAgICB2YWwgbWludXRlcyA9IG1zIC8gNjBfMDAwTAogICAgICAgIHZhbCBob3VycyA9IG1pbnV0ZXMgLyA2MEwKICAgICAgICB2YWwgcmVzdCA9IG1pbnV0ZXMgJSA2MEwKICAgICAgICByZXR1cm4gd2hlbiB7CiAgICAgICAgICAgIGhvdXJzID4gMCAmJiByZXN0ID4gMCAtPiBnZXRTdHJpbmcoUi5zdHJpbmcucnJfaG91cnNfbWludXRlc19mb3JtYXQsIGhvdXJzLCByZXN0KQogICAgICAgICAgICBob3VycyA+IDAgLT4gZ2V0U3RyaW5nKFIuc3RyaW5nLnJyX3dob2xlX2hvdXJzX2Zvcm1hdCwgaG91cnMpCiAgICAgICAgICAgIGVsc2UgLT4gZ2V0U3RyaW5nKFIuc3RyaW5nLnJyX21pbnV0ZXNfZm9ybWF0LCBtaW51dGVzKQogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIGRhdGEgY2xhc3MgUmVjb3JkRGF0YSgKICAgICAgICB2YWwgZGFpbHk6IE1hcDxMb2NhbERhdGUsIExvbmc+LAogICAgICAgIHZhbCBhbGxUaW1lOiBMb25nLAogICAgICAgIHZhbCBib29rczogTGlzdDxCb29rPiwKICAgICAgICB2YWwgcmVhZFNob3dzOiBMaXN0PFJlYWRSZWNvcmRTaG93PiwKICAgICAgICB2YWwgYm9va0RhaWx5OiBNYXA8U3RyaW5nLCBMb25nPgogICAgKQoKICAgIGNvbXBhbmlvbiBvYmplY3QgewogICAgICAgIHByaXZhdGUgdmFsIGRhdGVGb3JtYXR0ZXIgPSBEYXRlVGltZUZvcm1hdHRlci5JU09fTE9DQUxfREFURQogICAgfQp9Cg==
+package io.legado.app.ui.main.readrecord
+
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
+import android.net.Uri
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.view.setPadding
+import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
+import io.legado.app.R
+import io.legado.app.base.BaseFragment
+import io.legado.app.data.appDb
+import io.legado.app.data.entities.Book
+import io.legado.app.data.entities.ReadRecordShow
+import io.legado.app.databinding.FragmentReadRecordBinding
+import io.legado.app.databinding.ItemReadRecordRankingBinding
+import io.legado.app.help.ReadRecordDailyHelper
+import io.legado.app.help.book.BookStatus
+import io.legado.app.help.book.getReadStatus
+import io.legado.app.help.config.AppConfig
+import io.legado.app.lib.theme.ThemeStore
+import io.legado.app.model.BookCover
+import io.legado.app.ui.book.info.BookInfoActivity
+import io.legado.app.ui.main.MainFragmentInterface
+import io.legado.app.ui.widget.ReadHeatmapCell
+import io.legado.app.utils.ColorUtils
+import io.legado.app.utils.dpToPx
+import io.legado.app.utils.startActivity
+import io.legado.app.utils.viewbindingdelegate.viewBinding
+import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.YearMonth
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAdjusters
+import kotlin.math.roundToInt
+
+/**
+ * F10: MD3 阅读总览（日/周/月/年/总 + 柱状图 + 5 项阅读数据 + 热力图 + 排行 + 日历）
+ * 顶端保留 ARC 风格头像与每日阅读目标。
+ */
+class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFragmentInterface {
+
+    constructor(position: Int) : this() {
+        arguments = Bundle().apply { putInt("position", position) }
+    }
+
+    override val position: Int? get() = arguments?.getInt("position")
+
+    private val binding by viewBinding(FragmentReadRecordBinding::bind)
+
+    private enum class Period { DAY, WEEK, MONTH, YEAR, ALL }
+
+    private var period = Period.DAY
+    private var referenceDate: LocalDate = LocalDate.now()
+    private var currentData: RecordData? = null
+
+    private val pickAvatar = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri ?: return@registerForActivityResult
+        runCatching {
+            val out = File(requireContext().filesDir, "read_record_avatar.jpg")
+            requireContext().contentResolver.openInputStream(uri)?.use { input ->
+                out.outputStream().use { input.copyTo(it) }
+            }
+            AppConfig.readRecordAvatar = out.absolutePath
+            upAvatar()
+        }
+    }
+
+    override fun onFragmentCreated(view: View, savedInstanceState: Bundle?) {
+        setSupportToolbar(binding.titleBar.toolbar)
+        initView()
+        loadData()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (view != null) loadData()
+    }
+
+    private fun initView() = binding.run {
+        val tabs = listOf(tabDay, tabWeek, tabMonth, tabYear, tabAll)
+        val periods = listOf(Period.DAY, Period.WEEK, Period.MONTH, Period.YEAR, Period.ALL)
+        tabs.forEachIndexed { index, tab ->
+            tab.setOnClickListener {
+                period = periods[index]
+                referenceDate = LocalDate.now()
+                renderPeriodTabs()
+                render()
+            }
+        }
+        btnPrev.setOnClickListener { shiftDate(-1) }
+        btnNext.setOnClickListener { shiftDate(1) }
+        llGoal.setOnClickListener { showGoalAlert() }
+        ivAvatar.setOnClickListener { pickAvatar.launch("image/*") }
+        ivGoalEdit.setOnClickListener { showGoalAlert() }
+        hvRead.onCellClick = { cell ->
+            tvHeatmapTip.text = "${cell.date.format(dateFormatter)}　${formatDuration(cell.readTime)}"
+        }
+        barchart.onBarClick = { _, value ->
+            tvHeatmapTip.text = formatDuration(value)
+        }
+        rcvCalendar.onDateClick = { date ->
+            period = Period.DAY
+            referenceDate = date
+            renderPeriodTabs()
+            render()
+        }
+        upAvatar()
+        renderPeriodTabs()
+    }
+
+    private fun shiftDate(delta: Int) {
+        if (period == Period.ALL) return
+        referenceDate = when (period) {
+            Period.DAY -> referenceDate.plusDays(delta.toLong())
+            Period.WEEK -> referenceDate.plusWeeks(delta.toLong())
+            Period.MONTH -> referenceDate.plusMonths(delta.toLong())
+            Period.YEAR -> referenceDate.plusYears(delta.toLong())
+            Period.ALL -> referenceDate
+        }
+        render()
+    }
+
+    private fun upTheme() {
+        val accent = ThemeStore.accentColor(requireContext())
+        binding.run {
+            (pbGoal.progressDrawable as? LayerDrawable)
+                ?.findDrawableByLayerId(android.R.id.progress)
+                ?.setTint(accent)
+            listOf(icChart, icStats, icHeatmap, icRanking, icCalendar).forEach {
+                it.setColorFilter(accent, android.graphics.PorterDuff.Mode.SRC_IN)
+            }
+            listOf(tvStatTime, tvStatDays, tvStatBooks, tvStatFinished, tvStatReading).forEach {
+                it.setTextColor(accent)
+            }
+            val legends = listOf(legend0, legend1, legend2, legend3)
+            hvRead.legendColors().forEachIndexed { index, color ->
+                legends.getOrNull(index)?.setBackgroundColor(color)
+            }
+        }
+        renderPeriodTabs()
+    }
+
+    private fun renderPeriodTabs() {
+        val accent = ThemeStore.accentColor(requireContext())
+        val primary = ContextCompat.getColor(requireContext(), R.color.primaryText)
+        val tabs = listOf(binding.tabDay, binding.tabWeek, binding.tabMonth, binding.tabYear, binding.tabAll)
+        val periods = listOf(Period.DAY, Period.WEEK, Period.MONTH, Period.YEAR, Period.ALL)
+        tabs.forEachIndexed { index, tab ->
+            val selected = periods[index] == period
+            tab.background = if (selected) {
+                GradientDrawable().apply {
+                    cornerRadius = 10f.dpToPx()
+                    setColor(accent)
+                }
+            } else {
+                null
+            }
+            tab.setTextColor(if (selected) Color.WHITE else primary)
+        }
+    }
+
+    private fun upAvatar() {
+        val path = AppConfig.readRecordAvatar
+        val avatarFile = if (path.isNullOrBlank()) null else File(path)
+        if (avatarFile?.exists() == true) {
+            Glide.with(binding.ivAvatar)
+                .load(avatarFile)
+                .circleCrop()
+                .into(binding.ivAvatar)
+        } else {
+            Glide.with(binding.ivAvatar)
+                .load(R.drawable.ic_read_record_default_avatar)
+                .circleCrop()
+                .into(binding.ivAvatar)
+        }
+    }
+
+    private fun showGoalAlert() {
+        val padding = (16 * resources.displayMetrics.density).toInt()
+        val editView = android.widget.EditText(requireContext()).apply {
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            hint = getString(R.string.rr_goal_hint)
+            setText(AppConfig.readGoalMinutes.toString())
+            setSelection(text.length)
+            setPadding(padding, padding / 2, padding, 0)
+        }
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.read_goal)
+            .setView(editView)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val minutes = editView.text?.toString()?.toIntOrNull() ?: 0
+                if (minutes > 0) {
+                    AppConfig.readGoalMinutes = minutes
+                    render()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun loadData() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val range = periodRange()
+            val data = withContext(IO) {
+                RecordData(
+                    daily = ReadRecordDailyHelper.getAll(),
+                    allTime = appDb.readRecordDao.allTime,
+                    books = appDb.bookDao.all,
+                    readShows = appDb.readRecordDao.allShow,
+                    bookDaily = ReadRecordDailyHelper.getBookTimes(range.first, range.second)
+                )
+            }
+            currentData = data
+            render()
+        }
+    }
+
+    private fun render() {
+        val data = currentData ?: return
+        val daily = data.daily
+        val range = periodRange()
+        val todayTime = daily[LocalDate.now()] ?: 0L
+        val goalMs = AppConfig.readGoalMinutes * 60_000L
+        val todayMinutes = (todayTime / 60_000f).roundToInt()
+        binding.tvGoalProgress.text = getString(
+            R.string.rr_goal_progress_format, todayMinutes, AppConfig.readGoalMinutes
+        )
+        binding.pbGoal.progress = if (goalMs > 0) (todayTime * 100 / goalMs).toInt().coerceIn(0, 100) else 0
+
+        // MD3 日期导航与标题
+        binding.tvPeriodDate.text = periodTitle(range)
+        binding.btnPrev.isVisible = period != Period.ALL
+        binding.btnNext.isVisible = period != Period.ALL
+
+        // MD3 卡片 1：阅读时长分布（ALL 模式隐藏，与 MD3 一致）
+        binding.cardChart.isVisible = period != Period.ALL
+        if (period != Period.ALL) {
+            binding.barchart.submit(chartEntries(range, daily))
+        }
+
+        // MD3 卡片 2：阅读数据 5 项
+        val totalTime = if (period == Period.ALL) {
+            data.allTime
+        } else {
+            periodDays(range).sumOf { daily[it] ?: 0L }
+        }
+        val readingDays = if (period == Period.ALL) {
+            daily.count { it.value > 0L }
+        } else {
+            periodDays(range).count { (daily[it] ?: 0L) > 0L }
+        }
+        val bookNames = periodBookNames(data, range)
+        val periodShelfBooks = data.books.filter { it.name in bookNames }
+        val finishedCount = periodShelfBooks.count { it.getReadStatus() == BookStatus.FINISHED }
+        val readingCount = periodShelfBooks.count { it.getReadStatus() == BookStatus.READING }
+        binding.tvStatTime.text = formatDuration(totalTime)
+        binding.tvStatDays.text = getString(R.string.rr_days_format, readingDays)
+        binding.tvStatBooks.text = getString(R.string.rr_books_format, bookNames.size)
+        binding.tvStatFinished.text = getString(R.string.rr_books_format, finishedCount)
+        binding.tvStatReading.text = getString(R.string.rr_books_format, readingCount)
+
+        // MD3 卡片 3：热力图（最近 26 周）
+        val sunday = LocalDate.now().with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
+        val monday = sunday.minusWeeks(25).with(DayOfWeek.MONDAY)
+        val cells = (0 until 182).map { i ->
+            val date = monday.plusDays(i.toLong())
+            ReadHeatmapCell(date, daily[date] ?: 0L)
+        }
+        binding.hvRead.submit(cells)
+        binding.tvHeatmapTip.text = getString(R.string.rr_heatmap_tip)
+
+        // MD3 卡片 4：书籍阅读时长排行 Top 10
+        renderRanking(data, range)
+
+        // MD3 卡片 5：阅读日历（跟随当前参考日期所在月份）
+        binding.rcvCalendar.submit(YearMonth.from(referenceDate), daily, referenceDate)
+        upTheme()
+    }
+
+    private fun renderRanking(data: RecordData, range: Pair<LocalDate, LocalDate>) {
+        val ranking = rankingEntries(data, range)
+        binding.llRanking.removeAllViews()
+        if (ranking.isEmpty()) {
+            binding.cardRanking.isVisible = false
+            return
+        }
+        binding.cardRanking.isVisible = true
+        val booksByName = data.books.associateBy { it.name }
+        val accent = ThemeStore.accentColor(requireContext())
+        val secondary = ContextCompat.getColor(requireContext(), R.color.tv_text_summary)
+        val inflater = LayoutInflater.from(requireContext())
+        ranking.forEachIndexed { index, (bookName, readTime) ->
+            val item = ItemReadRecordRankingBinding.inflate(inflater, binding.llRanking, false)
+            item.tvRank.text = (index + 1).toString()
+            item.tvRank.setTextColor(if (index < 3) accent else secondary)
+            item.tvTime.text = formatDuration(readTime)
+            item.tvTime.setTextColor(accent)
+            val book = booksByName[bookName]
+            item.tvName.text = bookName
+            item.tvAuthor.text = book?.author.orEmpty()
+            if (book != null) {
+                BookCover.load(requireContext(), book.getDisplayCover(), sourceOrigin = book.origin)
+                    .into(item.ivCover)
+            }
+            item.root.setOnClickListener {
+                if (book != null) {
+                    startActivity<BookInfoActivity> {
+                        putExtra("name", book.name)
+                        putExtra("author", book.author)
+                    }
+                } else {
+                    binding.tvHeatmapTip.text = "${bookName}　${formatDuration(readTime)}"
+                }
+            }
+            binding.llRanking.addView(item.root)
+        }
+    }
+
+    private fun periodBookNames(data: RecordData, range: Pair<LocalDate, LocalDate>): Set<String> {
+        if (period == Period.ALL) {
+            return data.readShows.map { it.bookName }.toSet()
+        }
+        if (data.bookDaily.isNotEmpty()) {
+            return data.bookDaily.keys
+        }
+        val startMs = range.first.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val endMs = range.second.atTime(LocalTime.MAX).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        return data.readShows.filter { it.lastRead in startMs..endMs }.map { it.bookName }.toSet()
+    }
+
+    private fun rankingEntries(data: RecordData, range: Pair<LocalDate, LocalDate>): List<Pair<String, Long>> {
+        val source = if (period == Period.ALL) {
+            data.readShows.map { it.bookName to it.readTime }
+        } else if (data.bookDaily.isNotEmpty()) {
+            data.bookDaily.toList()
+        } else {
+            val startMs = range.first.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val endMs = range.second.atTime(LocalTime.MAX).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            data.readShows.filter { it.lastRead in startMs..endMs }.map { it.bookName to it.readTime }
+        }
+        return source.sortedByDescending { it.second }.take(10)
+    }
+
+    private fun chartEntries(
+        range: Pair<LocalDate, LocalDate>,
+        daily: Map<LocalDate, Long>
+    ): List<Pair<String, Long>> {
+        val entries = mutableListOf<Pair<String, Long>>()
+        if (period == Period.YEAR) {
+            for (month in 1..12) {
+                val sum = daily.filterKeys {
+                    it.year == referenceDate.year && it.monthValue == month
+                }.values.sum()
+                entries.add("${month}月" to sum)
+            }
+            return entries
+        }
+        var cursor = range.first
+        while (!cursor.isAfter(range.second)) {
+            val label = when (period) {
+                Period.DAY -> cursor.dayOfMonth.toString()
+                Period.WEEK -> weekdayLabel(cursor)
+                Period.MONTH -> if (cursor.dayOfMonth == 1 || cursor.dayOfMonth == 15 || cursor == range.second) {
+                    cursor.dayOfMonth.toString()
+                } else {
+                    ""
+                }
+                else -> ""
+            }
+            entries.add(label to (daily[cursor] ?: 0L))
+            cursor = cursor.plusDays(1)
+        }
+        return entries
+    }
+
+    private fun weekdayLabel(date: LocalDate): String = when (date.dayOfWeek) {
+        DayOfWeek.MONDAY -> "一"
+        DayOfWeek.TUESDAY -> "二"
+        DayOfWeek.WEDNESDAY -> "三"
+        DayOfWeek.THURSDAY -> "四"
+        DayOfWeek.FRIDAY -> "五"
+        DayOfWeek.SATURDAY -> "六"
+        DayOfWeek.SUNDAY -> "日"
+    }
+
+    private fun periodRange(): Pair<LocalDate, LocalDate> = when (period) {
+        Period.DAY -> referenceDate to referenceDate
+        Period.WEEK -> referenceDate.with(DayOfWeek.MONDAY) to referenceDate.with(DayOfWeek.SUNDAY)
+        Period.MONTH -> referenceDate.withDayOfMonth(1) to referenceDate.withDayOfMonth(referenceDate.lengthOfMonth())
+        Period.YEAR -> referenceDate.withDayOfYear(1) to referenceDate.withDayOfYear(referenceDate.lengthOfYear())
+        Period.ALL -> LocalDate.MIN to LocalDate.MAX
+    }
+
+    private fun periodDays(range: Pair<LocalDate, LocalDate>): List<LocalDate> {
+        if (period == Period.ALL) return emptyList()
+        val days = mutableListOf<LocalDate>()
+        var cursor = range.first
+        while (!cursor.isAfter(range.second)) {
+            days.add(cursor)
+            cursor = cursor.plusDays(1)
+        }
+        return days
+    }
+
+    private fun periodTitle(range: Pair<LocalDate, LocalDate>): String = when (period) {
+        Period.DAY -> referenceDate.format(DateTimeFormatter.ofPattern("yyyy年M月d日"))
+        Period.WEEK -> "${range.first.monthValue}.${range.first.dayOfMonth} - ${range.second.monthValue}.${range.second.dayOfMonth}"
+        Period.MONTH -> referenceDate.format(DateTimeFormatter.ofPattern("yyyy年M月"))
+        Period.YEAR -> referenceDate.format(DateTimeFormatter.ofPattern("yyyy年"))
+        Period.ALL -> getString(R.string.period_all)
+    }
+
+    private fun formatDuration(ms: Long): String {
+        val minutes = ms / 60_000L
+        val hours = minutes / 60L
+        val rest = minutes % 60L
+        return when {
+            hours > 0 && rest > 0 -> getString(R.string.rr_hours_minutes_format, hours, rest)
+            hours > 0 -> getString(R.string.rr_whole_hours_format, hours)
+            else -> getString(R.string.rr_minutes_format, minutes)
+        }
+    }
+
+    private data class RecordData(
+        val daily: Map<LocalDate, Long>,
+        val allTime: Long,
+        val books: List<Book>,
+        val readShows: List<ReadRecordShow>,
+        val bookDaily: Map<String, Long>
+    )
+
+    companion object {
+        private val dateFormatter = DateTimeFormatter.ISO_LOCAL_DATE
+    }
+}
