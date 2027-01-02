@@ -50,7 +50,9 @@ import io.legado.app.help.book.addType
 import io.legado.app.model.localBook.LocalBook
 import io.legado.app.model.localBook.BookMetaScan
 import io.legado.app.help.book.BookStatus
+import io.legado.app.help.book.getCustomReadStatusLabel
 import io.legado.app.help.book.getReadStatus
+import io.legado.app.help.book.getReadStatusLabel
 import io.legado.app.help.book.getRemoteUrl
 import io.legado.app.help.book.isAudio
 import io.legado.app.help.book.isReadStatusManual
@@ -60,6 +62,7 @@ import io.legado.app.help.book.isLocalTxt
 import io.legado.app.help.book.isVideo
 import io.legado.app.help.book.isWebFile
 import io.legado.app.help.book.removeType
+import io.legado.app.help.book.saveCustomReadStatus
 import io.legado.app.help.book.saveReadStatus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.LocalConfig
@@ -319,10 +322,40 @@ class BookInfoActivity :
             .setTitle("阅读状态")
             .setSingleChoiceItems(BookStatus.settingLabels.toTypedArray(), checked) { dialog, which ->
                 val status = BookStatus.settingFromIndex(which)
-                book.saveReadStatus(status, manual = status != BookStatus.STATUS_AUTO)
-                viewModel.bookData.postValue(book)
-                toastOnUi("已设为：${BookStatus.settingLabels[which]}")
                 dialog.dismiss()
+                if (status == BookStatus.CUSTOM) {
+                    showCustomStatusAlert(book)
+                } else {
+                    book.saveReadStatus(status, manual = status != BookStatus.STATUS_AUTO)
+                    viewModel.bookData.postValue(book)
+                    toastOnUi("已设为：${BookStatus.settingLabels[which]}")
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    /** F8: 自定义状态名称 */
+    private fun showCustomStatusAlert(book: Book) {
+        val padding = (16 * resources.displayMetrics.density).toInt()
+        val editView = android.widget.EditText(this).apply {
+            hint = "输入自定义状态（如：二刷、暂停）"
+            setText(book.getCustomReadStatusLabel())
+            setSelection(text.length)
+            setPadding(padding, padding / 2, padding, 0)
+        }
+        AlertDialog.Builder(this)
+            .setTitle("自定义状态")
+            .setView(editView)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val text = editView.text?.toString()?.trim().orEmpty()
+                if (text.isEmpty()) {
+                    toastOnUi("请输入状态名称")
+                    return@setPositiveButton
+                }
+                book.saveCustomReadStatus(text)
+                viewModel.bookData.postValue(book)
+                toastOnUi("已设为：$text")
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
@@ -897,6 +930,10 @@ class BookInfoActivity :
                     }
                 }
             }
+            val statusLabel = book.getReadStatusLabel()
+            if (statusLabel.isNotEmpty()) {
+                kinds = kinds.toMutableList().apply { add(0, statusLabel) }
+            }
             if (kinds.isEmpty()) {
                 lbKind.gone()
             } else {
@@ -909,26 +946,32 @@ class BookInfoActivity :
                 lbKind.setLabels(
                     kinds,
                     { kind ->
-                        SourceCallBack.callBackBtn(
-                            this@BookInfoActivity,
-                            SourceCallBack.CLICK_BOOK_LABEL,
-                            source,
-                            book,
-                            null,
-                            result = kind
-                        ) {
-                            SearchActivity.start(this@BookInfoActivity, source, kind)
+                        if (kind == statusLabel) {
+                            showBookStatusAlert()
+                        } else {
+                            SourceCallBack.callBackBtn(
+                                this@BookInfoActivity,
+                                SourceCallBack.CLICK_BOOK_LABEL,
+                                source,
+                                book,
+                                null,
+                                result = kind
+                            ) {
+                                SearchActivity.start(this@BookInfoActivity, source, kind)
+                            }
                         }
                     },
                     { kind ->
-                        SourceCallBack.callBackBtn(
-                            this@BookInfoActivity,
-                            SourceCallBack.LONG_CLICK_BOOK_LABEL,
-                            source,
-                            book,
-                            null,
-                            result = kind
-                        )
+                        if (kind != statusLabel) {
+                            SourceCallBack.callBackBtn(
+                                this@BookInfoActivity,
+                                SourceCallBack.LONG_CLICK_BOOK_LABEL,
+                                source,
+                                book,
+                                null,
+                                result = kind
+                            )
+                        }
                         true
                     }
                 )
