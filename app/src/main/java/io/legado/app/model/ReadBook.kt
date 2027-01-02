@@ -289,12 +289,15 @@ object ReadBook : CoroutineScope by MainScope() {
             return
         }
         executor.execute {
-            val delta = System.currentTimeMillis() - readStartTime
+            val start = readStartTime
+            val end = System.currentTimeMillis()
+            val delta = end - start
             readRecord.readTime = readRecord.readTime + delta
-            readStartTime = System.currentTimeMillis()
-            readRecord.lastRead = System.currentTimeMillis()
+            readStartTime = end
+            readRecord.lastRead = end
             appDb.readRecordDao.insert(readRecord)
-            ReadRecordDailyHelper.record(readRecord.bookName, delta, readRecord.lastRead)
+            ReadRecordDailyHelper.record(readRecord.bookName, delta, end)
+            ReadRecordDailyHelper.recordSession(readRecord.bookName, start, end, delta)
         }
     }
 
