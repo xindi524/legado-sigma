@@ -250,6 +250,19 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
             appCtx.putPrefBoolean(PreferKey.showReadStatusOnCover, value)
         }
 
+    // F10 每日阅读目标（分钟）与自定义头像路径
+    var readGoalMinutes: Int
+        get() = appCtx.getPrefInt(PreferKey.readGoalMinutes, 30)
+        set(value) {
+            appCtx.putPrefInt(PreferKey.readGoalMinutes, value)
+        }
+
+    var readRecordAvatar: String?
+        get() = appCtx.getPrefString(PreferKey.readRecordAvatar)
+        set(value) {
+            appCtx.putPrefString(PreferKey.readRecordAvatar, value)
+        }
+
     var bookshelfLayout: Int
         get() = appCtx.getPrefInt(PreferKey.bookshelfLayout, 0)
         set(value) {
