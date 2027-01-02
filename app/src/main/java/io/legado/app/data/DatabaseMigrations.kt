@@ -20,7 +20,7 @@ object DatabaseMigrations {
             migration_31_32, migration_32_33, migration_33_34, migration_34_35,
             migration_35_36, migration_36_37, migration_37_38, migration_38_39,
             migration_39_40, migration_40_41, migration_41_42, migration_42_43,
-            migration_89_90, migration_90_91, migration_91_92,
+            migration_89_90, migration_90_91,
         )
     }
 
@@ -420,22 +420,6 @@ object DatabaseMigrations {
     class Migration_84_85 : AutoMigrationSpec
 
 }
-    /**
-     * F10: 新增按日阅读时长表（热力图数据源），非破坏性建表
-     */
-    private val migration_91_92 = object : Migration(91, 92) {
-        override fun migrate(db: SupportSQLiteDatabase) {
-            db.execSQL("""
-                CREATE TABLE IF NOT EXISTS `readRecordDaily` (
-                    `date` TEXT NOT NULL,
-                    `readTime` INTEGER NOT NULL DEFAULT 0,
-                    `updatedAt` INTEGER NOT NULL DEFAULT 0,
-                    PRIMARY KEY (`date`)
-                )
-            """.trimIndent())
-        }
-    }
-
     /**
      * F11: (name,author) 唯一索引降级为普通索引
      * 同名同作者但不同文件(bookUrl)的本地书可共存，不再 REPLACE 互替
