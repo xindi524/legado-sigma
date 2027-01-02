@@ -14,6 +14,7 @@ import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.ReadRecordShow
 import io.legado.app.databinding.FragmentReadRecordBinding
+import io.legado.app.help.ReadRecordDailyHelper
 import io.legado.app.help.book.BookStatus
 import io.legado.app.help.book.getReadStatus
 import io.legado.app.help.config.AppConfig
@@ -148,9 +149,7 @@ class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFr
     private fun loadData() {
         viewLifecycleOwner.lifecycleScope.launch {
             val data = withContext(IO) {
-                val daily = appDb.readRecordDailyDao.all.associate {
-                    LocalDate.parse(it.date) to it.readTime
-                }
+                val daily = ReadRecordDailyHelper.getAll()
                 val allTime = appDb.readRecordDao.allTime
                 val books = appDb.bookDao.all
                 val ranking = appDb.readRecordDao.allShow.take(5)
