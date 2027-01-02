@@ -66,6 +66,7 @@
     <string name="bookshelf_layout">书架布局</string>
     <string name="book_status_filter">状态筛选</string>
     <string name="book_status">阅读状态</string>
+    <string name="show_read_status">显示阅读状态标签</string>
     <string name="view">视图</string>
     <string name="book_library">书城</string>
     <string name="book_local">添加本地</string>
