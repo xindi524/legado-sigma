@@ -67,6 +67,7 @@
     <string name="bookshelf_layout">Layout</string>
     <string name="book_status_filter">Status filter</string>
     <string name="book_status">Reading status</string>
+    <string name="show_read_status">Show reading status badge</string>
     <string name="view">View</string>
     <string name="book_library">Library</string>
     <string name="book_local">Import books</string>
