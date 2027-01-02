@@ -25,6 +25,7 @@ import io.legado.app.utils.viewbindingdelegate.viewBinding
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import java.io.File
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -228,9 +229,9 @@ class ReadRecordFragment() : BaseFragment(R.layout.fragment_read_record), MainFr
         val hours = minutes / 60L
         val rest = minutes % 60L
         return when {
-            hours > 0 && rest > 0 -> "$hours小时$rest分钟"
-            hours > 0 -> "$hours小时"
-            minutes > 0 -> "$minutes分钟"
+            hours > 0 && rest > 0 -> "${hours}小时${rest}分钟"
+            hours > 0 -> "${hours}小时"
+            minutes > 0 -> "${minutes}分钟"
             else -> "0分钟"
         }
     }
