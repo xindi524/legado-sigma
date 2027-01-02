@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.indices
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -29,7 +30,6 @@ import io.legado.app.help.GroupChangeNotifier
 import io.legado.app.help.book.BookStatus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.lib.dialogs.alert
-import io.legado.app.lib.dialogs.selector
 import io.legado.app.ui.about.AppLogDialog
 import io.legado.app.ui.book.cache.CacheActivity
 import io.legado.app.ui.book.group.GroupManageDialog
@@ -214,13 +214,18 @@ abstract class BaseBookshelfFragment(layoutId: Int) : VMBaseFragment<BookshelfVi
     /** F8: 书架按阅读状态筛选 */
     private fun showBookStatusFilterAlert() {
         val current = AppConfig.bookStatusFilter
-        val items: List<CharSequence> = BookStatus.filterLabels.mapIndexed { index, label ->
-            if (BookStatus.filterFromIndex(index) == current) "✓ $label" else label
-        }
-        selector("状态筛选", items) { _, selected ->
-            AppConfig.bookStatusFilter = BookStatus.filterFromIndex(selected)
-            postEvent(EventBus.BOOK_STATUS_FILTER_CHANGED)
-        }
+        val checked = BookStatus.filterLabels.indices.firstOrNull {
+            BookStatus.filterFromIndex(it) == current
+        } ?: 0
+        AlertDialog.Builder(requireContext())
+            .setTitle("状态筛选")
+            .setSingleChoiceItems(BookStatus.filterLabels.toTypedArray(), checked) { dialog, which ->
+                AppConfig.bookStatusFilter = BookStatus.filterFromIndex(which)
+                postEvent(EventBus.BOOK_STATUS_FILTER_CHANGED, "")
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     @SuppressLint("InflateParams")
