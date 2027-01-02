@@ -16,6 +16,7 @@ object PreferKey {
     const val bookshelfMargin = "bookshelfMargin"
     const val bookGroupStyle = "bookGroupStyle"
     const val bookStatusFilter = "bookStatusFilter"
+    const val showReadStatusOnCover = "showReadStatusOnCover"
     const val useDefaultCover = "useDefaultCover"
     const val loadCoverOnlyWifi = "loadCoverOnlyWifi"
     const val coverShowName = "coverShowName"
