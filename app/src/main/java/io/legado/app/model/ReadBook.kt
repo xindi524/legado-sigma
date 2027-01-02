@@ -10,6 +10,7 @@ import io.legado.app.data.entities.BookProgress
 import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.ReadRecord
 import io.legado.app.help.AppWebDav
+import io.legado.app.help.ReadRecordDailyHelper
 import io.legado.app.help.book.BookHelp
 import io.legado.app.help.book.ContentProcessor
 import io.legado.app.help.book.isImage
@@ -288,10 +289,12 @@ object ReadBook : CoroutineScope by MainScope() {
             return
         }
         executor.execute {
-            readRecord.readTime = readRecord.readTime + System.currentTimeMillis() - readStartTime
+            val delta = System.currentTimeMillis() - readStartTime
+            readRecord.readTime = readRecord.readTime + delta
             readStartTime = System.currentTimeMillis()
             readRecord.lastRead = System.currentTimeMillis()
             appDb.readRecordDao.insert(readRecord)
+            ReadRecordDailyHelper.record(delta, readRecord.lastRead)
         }
     }
 
