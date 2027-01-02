@@ -1346,4 +1346,12 @@
     <string name="click_image_way">点击图片方式</string>
     <string name="auto_update_summary">每天自动检查软件是否更新</string>
     <string name="shibboleth">口令</string>
+    <string name="read_goal">Reading goal</string>
+    <string name="period_day">Day</string>
+    <string name="period_week">Week</string>
+    <string name="period_month">Month</string>
+    <string name="period_year">Year</string>
+    <string name="period_all">All</string>
+    <string name="read_heatmap">Reading heatmap</string>
+    <string name="read_ranking">Top books</string>
 </resources>
